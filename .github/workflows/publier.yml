@@ -1,0 +1,44 @@
+# Publie automatiquement le site à chaque modification.
+# Tu n'as rien à changer ici.
+name: Publier le site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - name: Récupérer les fichiers
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0   # pour connaître la date d'ajout de chaque fichier
+
+      - name: Construire la liste des ressources
+        run: python3 scripts/construire_index.py
+
+      - name: Préparer GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Envoyer le site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: .
+
+      - name: Mettre en ligne
+        id: deploiement
+        uses: actions/deploy-pages@v4

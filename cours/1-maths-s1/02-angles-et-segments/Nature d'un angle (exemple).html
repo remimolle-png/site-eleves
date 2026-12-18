@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nature d'un angle</title>
+<style>
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #fff; color: #1f1d1a; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+  h1 { font-size: 22px; margin: 18px 0 4px; }
+  p.consigne { margin: 0 0 8px; color: #6b655d; text-align: center; padding: 0 16px; }
+  svg { width: min(92vw, 560px); height: auto; touch-action: none; user-select: none; }
+  .resultat { font-size: 26px; font-weight: 700; margin: 4px 0 2px; }
+  .nature { font-size: 20px; padding: 4px 14px; border-radius: 999px; background: #fde7e7; color: #c62828; font-weight: 700; }
+  input[type=range] { width: min(80vw, 420px); accent-color: #c62828; margin: 16px 0 24px; }
+</style>
+</head>
+<body>
+<h1>Quelle est la nature de cet angle ?</h1>
+<p class="consigne">Déplace le point rouge (ou utilise le curseur) et observe la mesure.</p>
+<svg id="dessin" viewBox="0 0 400 300">
+  <path id="arc" fill="rgba(198,40,40,.15)" stroke="#c62828" stroke-width="2"/>
+  <line x1="200" y1="170" x2="370" y2="170" stroke="#1f1d1a" stroke-width="3" stroke-linecap="round"/>
+  <line id="cote" x1="200" y1="170" stroke="#1f1d1a" stroke-width="3" stroke-linecap="round"/>
+  <rect id="droit" width="18" height="18" fill="none" stroke="#c62828" stroke-width="2" visibility="hidden"/>
+  <circle cx="200" cy="170" r="4" fill="#1f1d1a"/>
+  <text x="188" y="194" font-size="18" font-style="italic">O</text>
+  <circle id="poignee" r="12" fill="#c62828" stroke="#fff" stroke-width="3" style="cursor:grab"/>
+</svg>
+<div class="resultat" id="mesure">60°</div>
+<div class="nature" id="nature">angle aigu</div>
+<input type="range" id="curseur" min="0" max="360" value="60" aria-label="Mesure de l'angle">
+<script>
+  const O = { x: 200, y: 170 }, L = 150, R = 45;
+  const $ = (id) => document.getElementById(id);
+  function nature(a) {
+    if (a === 0) return "angle nul";
+    if (a < 90) return "angle aigu";
+    if (a === 90) return "angle droit";
+    if (a < 180) return "angle obtus";
+    if (a === 180) return "angle plat";
+    if (a < 360) return "angle rentrant";
+    return "angle plein";
+  }
+  function dessiner(a) {
+    const r = a * Math.PI / 180;
+    const x = O.x + L * Math.cos(r), y = O.y - L * Math.sin(r);
+    $("cote").setAttribute("x2", x); $("cote").setAttribute("y2", y);
+    $("poignee").setAttribute("cx", x); $("poignee").setAttribute("cy", y);
+    const ax = O.x + R * Math.cos(r), ay = O.y - R * Math.sin(r);
+    const grand = a > 180 ? 1 : 0;
+    $("arc").setAttribute("d", a >= 360
+      ? `M ${O.x + R} ${O.y} A ${R} ${R} 0 1 0 ${O.x - R} ${O.y} A ${R} ${R} 0 1 0 ${O.x + R} ${O.y} Z`
+      : `M ${O.x} ${O.y} L ${O.x + R} ${O.y} A ${R} ${R} 0 ${grand} 0 ${ax} ${ay} Z`);
+    const droit = a === 90;
+    $("droit").setAttribute("visibility", droit ? "visible" : "hidden");
+    $("droit").setAttribute("x", O.x); $("droit").setAttribute("y", O.y - 18);
+    $("arc").setAttribute("visibility", droit ? "hidden" : "visible");
+    $("mesure").textContent = a + "°";
+    $("nature").textContent = nature(a);
+    $("curseur").value = a;
+  }
+  let glisse = false;
+  const svg = $("dessin");
+  function depuisPointeur(e) {
+    const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+    const q = p.matrixTransform(svg.getScreenCTM().inverse());
+    let a = Math.round(Math.atan2(O.y - q.y, q.x - O.x) * 180 / Math.PI);
+    if (a < 0) a += 360;
+    // aimantation sur les angles remarquables
+    for (const v of [0, 90, 180, 270, 360]) if (Math.abs(a - v) <= 3) a = v;
+    dessiner(a);
+  }
+  $("poignee").addEventListener("pointerdown", (e) => { glisse = true; svg.setPointerCapture(e.pointerId); });
+  svg.addEventListener("pointermove", (e) => glisse && depuisPointeur(e));
+  svg.addEventListener("pointerup", () => (glisse = false));
+  $("curseur").addEventListener("input", (e) => dessiner(+e.target.value));
+  dessiner(60);
+</script>
+</body>
+</html>
