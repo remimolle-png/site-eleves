@@ -114,6 +114,11 @@ Pour tes vidéos, mets-les plutôt sur YouTube (en « non répertoriée ») et a
   (`jours_nouveau` = nombre de jours pendant lesquels l'étiquette « Nouveau » reste affichée).
 - Couleur principale : `--accent` au début de `assets/style.css`.
 
+## 6. La page « Confidentialité » de Maths en chemin
+
+Le fichier `confidentialite.html`, à côté de ce mode d'emploi, est la page « Confidentialité »
+de l'application. L'App Store y renvoie : ne le supprime pas et ne change pas son nom.
+
 ## Si quelque chose ne marche pas
 
 Onglet **Actions** du dépôt : une croix rouge ❌ indique une erreur, le plus souvent une
