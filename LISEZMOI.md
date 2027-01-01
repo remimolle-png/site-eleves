@@ -7,12 +7,13 @@ GitHub reconstruit le site, et le fichier apparaît chez les élèves 1 à 2 min
 
 ## Le site et l'application
 
-Le site a la même disposition que **Maths en chemin** : le chemin et ses exercices, les ressources, et un onglet
-pour le numérique. Les élèves sans téléphone ni tablette travaillent donc comme les autres, sur un ordinateur.
+Le site a la même disposition que **Maths en chemin** : le chemin et ses exercices, et les ressources.
+Sur un écran large, la partie ou la synthèse choisie s'affiche à droite, et chaque synthèse peut être imprimée. Les élèves sans téléphone ni tablette travaillent donc comme les autres, sur un ordinateur.
 
 - Tes fichiers de maths apparaissent dans **Ressources**, sous les synthèses du chapitre qui porte **le même titre**
   que dans l'application (`titre` dans `chapitre.json`). Un chapitre au titre différent est ajouté à la fin de la liste.
 - Un cours de maths sans chapitre dans l'application (S2 pour l'instant) a quand même son année et ses fichiers.
+- Un cours qui n'est pas de maths (un dossier de plus dans `cours/`) reçoit son propre onglet en bas du site.
 - Outils de l'enseignant : ajoute `?enseignant` à l'adresse du site ; `?enseignant=non` les cache.
 - Quand les exercices de l'application changent, remplace ici `exercices.js`, `animations.js` et `angle/` par les nouveaux.
   Ne remplace pas `index.html` par celui de l'application : celui du site contient en plus tes fichiers.
