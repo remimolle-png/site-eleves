@@ -1,0 +1,14 @@
+/* La page qui montre un fichier (voir.html), aux couleurs de Maths en chemin. */
+@font-face{font-family:Lexend;font-weight:400;src:url(../polices/lexend-400.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-weight:600;src:url(../polices/lexend-600.woff2) format("woff2")}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;font:16px/1.4 Lexend,system-ui,sans-serif;color:#1f1315;background:#fff}
+.barre-voir{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid #d9c8ca}
+.barre-voir h1{flex:1;min-width:0;margin:0;font-size:18px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bouton{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:2px solid #d9c8ca;border-radius:14px;background:#fff;color:#1f1315;font:600 15px Lexend,sans-serif;text-decoration:none;cursor:pointer}
+.bouton:hover{background:#fbeeee}.bouton.plein{background:#c8202f;border-color:#c8202f;color:#fff}.bouton:focus-visible{outline:3px solid #1554b8;outline-offset:2px}
+.bouton svg{width:20px;height:20px}
+.scene{flex:1;min-height:0;display:flex}.scene iframe{flex:1;width:100%;border:0}
+.scene.media{background:#1f1315;align-items:center;justify-content:center}.scene video,.scene img{max-width:100%;max-height:100%}
+.erreur{margin:auto;padding:40px}
+@media(max-width:600px){.txt-bouton{display:none}}

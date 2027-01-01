@@ -1,17 +1,363 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Les ressources de Monsieur Molle</title>
-  <meta name="description" content="Documents, animations et liens du cours de Monsieur Molle.">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/style.css">
-</head>
-<body data-page="accueil">
-  <header class="entete" id="entete"><div class="hero" style="padding-top:40px"><h1>Chargement…</h1></div></header>
-  <main id="contenu"></main>
-  <footer class="pied">Monsieur Molle · ISJ Ciney · <span id="annee"></span></footer>
-  <script src="assets/app.js"></script>
-</body>
-</html>
+<html lang="fr"><head><meta charset="utf-8"><title>Maths en chemin · Monsieur Molle</title>
+<meta name="description" content="Révisions de mathématiques et ressources des cours de Monsieur Molle, ISJ Ciney.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+@font-face{font-family:Lexend;font-weight:400;font-display:swap;src:url(polices/lexend-400.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-weight:600;font-display:swap;src:url(polices/lexend-600.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-weight:700;font-display:swap;src:url(polices/lexend-700.woff2) format("woff2")}
+/* symboles mathématiques absents de Lexend (Noto Sans Math, licence OFL) : les mêmes sur tous les appareils */
+@font-face{font-family:Symboles;src:url(data:font/woff2;base64,d09GMgABAAAAAAY8AAwAAAAACywAAAXsAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGiIGYACBOBEICowgiS8BNgIkA2QLNAAEIAWDSAcgG7YICI7CtnmTK0wmi79McuMB/li+///dosPWgNF2G5UNbFqWhAOelQ+rdH7xE7/Ndz+MO75MVoUYHacuyurGdQS46GQ/3M90kfg3GkbikCfytn6LCoqi/3GRYHENdHqju0+XqRV0ZAd8YHbD9MKkrG/fIgA1AEQsUAsRE0MkBkC4uAtNAR7EcyYCwNqzfdgFGnzgcR6vEYfiJ1vaGkPhCHtEtpIzV0UC1AxqfkcAxA7mHDCAASczJVuwRvIWnBV/kxQH0q3UUmqj01dnkM5QHT2daTJNmUhmIEuQpcpaZSv/lwzFGjIiSpE1XTnv/aDngeL+u/uv7r+4/+h+GwDPz+5tZrcsAuQz20ACv7UC1pem3iT66EdEgKBSiRigE2AGGAXhBiDmAPQALeBVAgaPxwABwmJVKQY6sYQiENynA3PaRF1dTYvj1Hm8N/UZzKkN4VdfPw0CDtD46ZI+Eo1euV2IxQxmMQoXA44Na4l8dX+YsYPwJJUlHE5jklEaJOaUStTY00PkCgUc3wgJTZKP4FcpcVcgdzb5cA9qVHqksAduwLEilYTN2NGH8ILc4pEDI3EUZsIIjyMJiyP3H0eNxxxiSdQKPYKyRUgMGbWQVJ2No6NJRGJXrIsQAqLzEDFoPSmIAP6BhGOSZhUWISK3Dw8KCb47xiHB4dFEGRYh7wkX2RNnl9KHwSxJAJMoD3IhfG4Q3RUihCcoQsPDPcJ5woSzcFn3EA6zIQxGHkg7AojOcVSDnT36prnhj0i0CAlyktw2C9MbkcxlJEB4kTZsMCONQclJKBHyqXIyJBy0xhRSN+B4QcFLUQuJlacpvEkF5saLIzAIlSecAPlVPb4u/9xjYeSqIgjO3NDRzG+IfHI5/HKuAZUND8qcoDuvj1Zqsn+xESQ+jjz16rX9uVEnX7+5Z5d0718yPFibtXie+oJjq/KCl0+Lzs2eGh28Iq85almg/vXjFZdHZQUe9BIMRtcEZKt5nDFvCg01a7xZ9F9106xxQohZU7JGTXvt8bKHcPDINpQnRfv4xJy6H3r8kJupe7mdb4JvuUyuKz+ibfXGzXFOt29I8CaJ4hGMzefGj7bXtE+Lj7V/bBeUGU/B4K4BRS1B0Cms3jx98uSN09eqKH7TdzehRDOqObYYUzBbmuyz5xp9470LJFVUZdDbrP6UcfEluweTN09f7WuQuWvo+L0Bd8Rd3TrJG4qbYzWjvnnvAaOj3bLY7P4F8uLQ94s1r1ijGx9Dy/12H6A9fns0NTFVDV1q+vdN391Ydc/Rql7T5g312QIJ6W59Rx96prh6JIVx238au7TpSe4nBFEVLJwpDdJKJOVTKiavmL68ybxMqRfvR+PX7NEIEAh5JUuJzUggq3ekN9Wmg/mimklB3+ysnFw5acUM+xkXSVxGPP695ppMsPmnSgo213Szdf0j+teu7bRJ3nTu/mC8WbGwYuto5Wsb0JhUXrLh2EffIGuHqurlK2ZMKupogQpNteklxbWZTUIAmC3hftATSvrufoOpau3G6ZNHRgazRaG5JrO4xAWbbCEIyI3FPTHYLulRSnUpPB3vbJX19Ba99dUy03lkblT3kO7cSIBxWqD4B2V6MRQSqPgr0A57wRSYLd1mMOPOsm99HwISaBk1ehEvdvumIWZfAt4kJh4AfCzXqv3X/l0kXiKSAijDAATwm4MajAT/YozOnZ+36YwREB+ngyhhSEwCuMdzcBDLwIAd8AfjcT/Y7uMZogk3GACbko2w043xFRMMQAmXKh8NC+AA8D+4WXxSuSgslNEEsAtESmSIOCVDS5WS5aFDyTFzSskL8flhaoxCAPjKV6BSkUzpMpSQsmFFwiKVovJBTeRIxZFQ15cFKW85Wanxzs5iIaayQMaLlK2Y4qA9Wr4S+ZUJEuUZx0dJVDkznCAEtVSOREVsodOKkLqixmQp1zCWxbZMMYf9p5smXZ1hhe5cLFO+PNICQIglBKZhZ2lYzDAm8pRQjZSxZsGJZNppOzJnL2VtkhiXG2Q9+krjUAAA) format("woff2")}
+:root{color-scheme:light;--a1:#c8202f;--a2:#0a7b7b;--a3:#54207f;--f1:#c8202f;--f2:#0a7b7b;--f3:#54207f;--s1:#fbeeee;--s2:#e2f2f1;--s3:#f1e9f7;--red:var(--a1);--fil:var(--f1);--soft:var(--s1);--bg:#fff;--ink:#1f1315;--mut:#6b5659;--line:#d9c8ca;--yel:#ffd43b;--pale:#fff3c2;--blue:#1554b8;--okb:#dfe9fb;--nob:#ffe27a;--gris:#ebe3e4;--gris2:#c4b3b6;--h:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]):not([data-mode=light]){color-scheme:dark;--a1:#b01c2a;--a2:#0c6c6c;--a3:#7547ab;--f1:#e0616c;--f2:#45b5b1;--f3:#a784d8;--s1:#2b1b1e;--s2:#14292a;--s3:#281c35;--bg:#1b1113;--ink:#f8eeee;--mut:#c5adb0;--line:#55404a;--pale:#4a3f1c;--blue:#8fb8ff;--okb:#1b2a45;--nob:#4b3d10;--gris:#33272a;--gris2:#5d4a50}}
+:root[data-theme=dark]:not([data-mode=light]),:root[data-mode=dark]{color-scheme:dark;--a1:#b01c2a;--a2:#0c6c6c;--a3:#7547ab;--f1:#e0616c;--f2:#45b5b1;--f3:#a784d8;--s1:#2b1b1e;--s2:#14292a;--s3:#281c35;--bg:#1b1113;--ink:#f8eeee;--mut:#c5adb0;--line:#55404a;--pale:#4a3f1c;--blue:#8fb8ff;--okb:#1b2a45;--nob:#4b3d10;--gris:#33272a;--gris2:#5d4a50}
+:root[data-an="2"]{--red:var(--a2);--fil:var(--f2);--soft:var(--s2)}:root[data-an="3"]{--red:var(--a3);--fil:var(--f3);--soft:var(--s3)}
+*{box-sizing:border-box;min-width:0}
+html{overscroll-behavior:none;-webkit-text-size-adjust:100%}
+body{margin:0;padding-top:var(--h);background:var(--bg);color:var(--ink);font:16px/1.5 Lexend,Symboles,system-ui,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:var(--h);background:var(--bg);z-index:5}input{-webkit-user-select:text;user-select:text}
+h1,h2,h3,p{margin:0}h1{font-size:30px;line-height:1.1;letter-spacing:-.015em}h2{font-size:22px;line-height:1.2}h3{font-size:18px;line-height:1.3}
+.mut{color:var(--mut)}small{font-size:14px}sup,sub{line-height:0;font-size:.68em}
+button{font:600 16px/1.3 Lexend,Symboles,system-ui,sans-serif;min-height:48px;padding:10px 18px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;touch-action:manipulation}
+button.go{background:var(--red);border-color:var(--red);color:#fff;font-size:18px;min-height:54px}
+button:not(:disabled):active{transform:scale(.97)}.rond:not(:disabled):active{transform:translate(-50%,-50%) scale(.96)}button:disabled{opacity:.45;cursor:default}:focus-visible{outline:0}.clavier :focus-visible,input:not([type=checkbox]):focus-visible{outline:3px solid var(--blue);outline-offset:3px}h1:focus,h2:focus{outline:0!important}
+.col1{max-width:480px;margin:auto;padding-inline:16px}.pile{display:grid;gap:14px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* réglages */
+.haut{display:flex;justify-content:space-between;align-items:center;gap:12px}.ico{flex:none;width:48px;height:48px;padding:0;display:grid;place-items:center;border-color:transparent;background:none;margin-right:-10px}.ico svg{width:28px;height:28px;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
+.inter{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;min-height:60px;border-bottom:1px solid var(--line)}.inter small{display:block;color:var(--mut);line-height:1.35}
+.inter input{flex:none;margin:0}.inter [role=switch]{appearance:none;-webkit-appearance:none;width:54px;height:34px;border-radius:17px;background:var(--mut);position:relative;cursor:pointer}.inter [role=switch]::after{content:"";position:absolute;left:4px;top:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .2s}.inter [role=switch]:checked{background:var(--red)}.inter [role=switch]:checked::after{transform:translateX(20px)}
+.inter [type=time]{font:600 18px Lexend,sans-serif;min-height:48px;padding:0 12px;border:2px solid var(--mut);border-radius:14px;background:var(--bg);color:var(--ink)}.avis{background:var(--nob);border-radius:14px;padding:12px 14px}.vers{border:0;background:none;color:var(--mut);font-weight:400;font-size:14px;justify-self:start;padding-inline:0}
+.mod{display:flex;gap:8px}.mod button{flex:1 1 auto;display:grid;justify-items:center;align-content:center;gap:5px;min-height:76px;padding:8px 6px;font-size:15px}.mod svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.mod [aria-pressed=true]{border-color:var(--fil);background:var(--soft);box-shadow:inset 0 0 0 1px var(--fil)}
+/* choix de l'année */
+.an{flex:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px 0 14px;border-radius:22px;border-color:var(--red);background:var(--red);color:#fff;font-weight:700;font-size:17px}.an svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.dr{flex:none;display:flex;align-items:center;gap:4px}
+.ans{display:grid;gap:12px}.ans button{display:flex;align-items:center;gap:14px;text-align:left;padding:12px 16px;min-height:76px;font-size:18px}.ans b{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:18px}.ans small{display:block;font-weight:400;color:var(--mut);font-size:14px;line-height:1.35}.a1 b{background:var(--a1)}.a2 b{background:var(--a2)}.a3 b{background:var(--a3)}.ans .oui{border-color:var(--red);background:var(--soft);border-width:3px}.ans svg{margin-left:auto;flex:none;width:28px;height:28px}
+.vide{padding-block:34px 24px;font-size:17px}.fixe.sol{position:fixed;left:0;right:0}
+.cap h1{font-size:clamp(19px,calc((100vw - 160px)/8.45),30px)}@media(max-width:379px){.dr{gap:0}}
+/* le chemin : le titre et les jours restent en haut quand on fait défiler */
+.cap{position:sticky;top:var(--h);z-index:3;background:var(--bg);padding-block:12px 6px}.cap::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px;background:linear-gradient(var(--bg),transparent);pointer-events:none}.cap .col1{display:grid;gap:8px}.obj{padding-top:8px}
+.tete{padding-block:18px 14px;display:grid;gap:12px}.jours{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.jours span{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:14px;font-weight:600}.jours .on{background:var(--yel);border-color:#1f1315;color:#1f1315}.jours .now{border-color:var(--ink);border-width:3px}
+.chemin{position:relative;max-width:480px;margin:auto}.chemin>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.chemin path{fill:none;stroke:var(--fil);stroke-width:4;stroke-linecap:round}.chemin path.f{stroke:var(--gris2)}
+.rond{position:absolute;scroll-margin:calc(var(--h) + 150px) 0 110px;transform:translate(-50%,-50%);border-radius:50%;padding:0;display:grid;place-items:center;border-width:3px;border-color:var(--mut);font-weight:700}
+.grand{width:112px;height:112px;font-size:40px;border-color:var(--ink);border-width:4px}.petit{width:84px;height:84px;font-size:21px;color:var(--mut)}.petit.vu{background:var(--red);border-color:var(--red);color:#fff}
+.rond.ferme{background:var(--gris);border-color:var(--gris2);color:var(--mut);align-content:center;gap:1px;line-height:1.1}.rond.ferme svg{width:24px;height:24px;display:block}.petit.ferme{font-size:18px}.grand.ferme{font-size:32px;gap:3px}.grand.ferme svg{width:30px;height:30px}.nomr.f{color:var(--mut)}
+.rev{position:absolute;right:-13px;top:4px;width:29px;height:29px;overflow:visible}.rev circle{fill:var(--blue);stroke:var(--bg);stroke-width:3}.rev path{fill:none;stroke:var(--bg);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.nomr{position:absolute;font-weight:600;line-height:1.25;font-size:15px}.nomr.c{font-size:18px;font-weight:700}.nomr small{display:block;font-weight:400;color:var(--mut)}.nomr.d{text-align:right}
+.et{display:flex;justify-content:center;gap:1px}.et svg{width:25px;height:25px;overflow:visible}.et svg:nth-child(2){transform:translateY(-6px)}.et path{stroke:var(--mut);stroke-width:1.8;fill:var(--bg);stroke-linejoin:round}.et .g path{fill:var(--yel);stroke:#1f1315}.et .p path{fill:var(--pale);stroke:var(--ink);stroke-dasharray:2.4 2.2}
+.chemin .et{position:absolute;transform:translate(-50%,-100%)}.gros .et svg{width:44px;height:44px}
+.fixe{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding-block:12px max(12px,var(--b))}.fixe button{width:100%}.go.fait{display:flex;align-items:center;justify-content:center;gap:12px;padding-block:7px;line-height:1.2;text-align:left}.go.fait svg{flex:none;width:32px;height:32px}.go.fait small{display:block;font-weight:400;font-size:14px;line-height:1.3}
+details{border-top:1px solid var(--line);padding-block:8px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}.end{display:flex;flex-wrap:wrap;gap:10px}
+.code{display:flex;gap:10px}.code input{flex:1;font:600 16px Lexend,sans-serif;padding:0 14px;border:2px solid var(--mut);border-radius:14px;background:var(--bg);color:var(--ink);height:48px}
+/* les deux pages, le chemin et les ressources : des onglets en bas de l'écran */
+.fixe.o{padding-bottom:0}.ong{display:grid;grid-template-columns:1fr 1fr;max-width:480px;margin:6px auto 0;padding-bottom:var(--b)}.seul .ong{margin-top:-12px}.ong button{border:0;border-radius:0;background:none;min-height:56px;padding:6px 0;display:grid;justify-items:center;align-content:center;gap:1px;font-size:13px;line-height:1.2;color:var(--mut)}.ong svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.ong [aria-current]{color:var(--fil);font-weight:700}.ong [aria-current] svg{stroke-width:2.8}
+.fiches{min-height:calc(100dvh - var(--h));display:grid;grid-template-rows:auto 1fr auto}.fic{width:100%;margin-block:0;padding-block:6px 28px}.fic details{padding-block:4px}.fic details:first-child{border-top:0}.fic summary{list-style:none;min-height:56px;gap:12px;font-size:19px;font-weight:700;line-height:1.25}.fic summary::-webkit-details-marker{display:none}.fic summary span{flex:1}.fic summary small{display:block;font-weight:400;color:var(--mut)}.fic svg{flex:none;width:18px;height:18px;fill:none;stroke:var(--mut);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.fic summary>svg{width:22px;height:22px;transition:transform .2s}.fic [open]>summary>svg{transform:rotate(180deg)}
+.gr{display:grid;grid-template-columns:44px 1fr;column-gap:12px;padding-block:4px}.gr>b{width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:14px}.gr button{width:100%;min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;border:0;border-radius:0;background:none;padding:6px 2px;line-height:1.25}.gr button+button{border-top:1px solid var(--line)}.gr small{display:block;color:var(--mut);padding:4px 2px 0}.gr.f>b{background:var(--gris);box-shadow:inset 0 0 0 2px var(--gris2);color:var(--mut)}.gr.f button{color:var(--mut);font-weight:400}
+/* logos : une feuille pour une synthèse, un triangle de lecture pour une animation */
+.tu{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--soft);color:var(--fil)}.tu.vid{background:var(--yel);color:#1f1315}.tu svg,.fic .tu svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.tu.vid svg{fill:currentColor}.gr.f .tu{background:var(--gris);color:var(--mut)}
+.gr button>span:last-of-type,.lst button>span:last-child{flex:1}.lst button{display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px}.lgr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-size:14px;color:var(--mut)}.lgr>span{display:flex;align-items:center;gap:8px}.lgr .tu{width:28px;height:28px;border-radius:8px}.lgr .tu svg{width:19px;height:19px}
+/* animation : une fenêtre plein écran ; le dessin et les commandes viennent de animations.js */
+dialog.anm{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border-radius:0;padding:0;overscroll-behavior:contain}
+.scn{width:100%;height:100%;min-height:540px;padding-top:var(--h);display:grid;grid-template:auto minmax(0,1fr) auto auto/min(560px,100%);justify-content:center}.scn button{font:700 18px/1 Lexend,Symboles,system-ui,sans-serif;min-height:0}
+.scn header{padding:12px 16px 10px}.scn h2{font-size:clamp(15px,calc((100vw - 126px)/12.9),22px);line-height:1.15;letter-spacing:-.01em;flex:1}.scn .ti{display:flex;align-items:center;gap:4px}.scn .ti button{flex:none;width:44px;height:44px;margin-block:-8px;padding:0;border:0;background:none;display:grid;place-items:center}.scn .ti .x{margin-right:-10px}.scn .ti svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}.scn .ti .x svg{stroke-width:2.8}#po-son[aria-pressed=true] .off,#po-son[aria-pressed=false] .on,.son[aria-pressed=true] .off,.son[aria-pressed=false] .on{display:none}
+.scn nav{display:flex;align-items:center;margin-top:10px}.scn nav i{flex:1;height:4px;background:linear-gradient(90deg,var(--fil) var(--k,0%),var(--line) var(--k,0%))}.scn nav button{flex:none;width:46px;height:46px;padding:0;border-radius:50%;border:3px solid var(--mut);background:var(--bg);color:var(--mut);font-size:21px}.scn nav .vu{background:var(--red);border-color:var(--red);color:#fff}.scn nav [aria-current]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--yel)}
+#po-sc{display:block;width:100%;height:100%;background:#fbeeee;cursor:pointer}#po-sc text{font-family:Lexend,Symboles,sans-serif;font-weight:700;text-anchor:middle;fill:#1f1315}
+#po-leg{min-height:112px;padding:12px 16px 4px;display:grid;align-content:center;gap:4px;text-align:center;text-wrap:balance}#po-for{font-size:26px;line-height:1.2;font-weight:700;white-space:nowrap}#po-txt{font-size:17px;line-height:1.4}#po-for.lg{font-size:clamp(17px,5.4vw,24px)}
+#po-cmd{display:flex;gap:10px;padding:8px 16px max(14px,var(--b))}#po-cmd button{height:52px;border-radius:14px;border:2px solid var(--line);background:var(--bg);width:60px;display:grid;place-items:center;padding:0}#po-cmd #po-jouer{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--red);border-color:var(--red);color:#fff}#po-cmd svg{width:24px;height:24px;fill:currentColor}
+@media(max-width:370px){#po-for:not(.lg){font-size:22px}#po-txt{font-size:16px}}
+/* tracer un angle : une page à part, dans un cadre sous le titre */
+.scn.cad{grid-template:auto minmax(0,1fr)/100%;min-height:0;position:relative}.cad header{width:min(560px,100%);margin-inline:auto;padding-bottom:6px}.scn.cad h2{font-size:clamp(19px,5.6vw,22px)}.cad iframe{display:block;width:100%;height:100%;border:0;background:#fbeeee}
+.bout .deux{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bout .deux button{min-height:54px}
+/* cases à cocher */
+.chk label{display:flex;gap:14px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer;min-height:52px;font-weight:600;line-height:1.3}
+.chk input{appearance:none;flex:none;width:28px;height:28px;margin:0;border:2px solid var(--mut);border-radius:8px;display:grid;place-items:center}.chk input:checked{background:var(--red);border-color:var(--red)}.chk input:checked::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+/* fenêtre */
+dialog{border:0;border-radius:22px;padding:22px 20px;width:min(440px,calc(100vw - 24px));background:var(--bg);color:var(--ink);max-height:86dvh;overflow:auto}dialog::backdrop{background:#1f131599}dialog .pile>button{width:100%}
+@media(max-width:560px){dialog{margin-bottom:max(12px,var(--b))}}
+/* une question */
+.play{max-width:560px;margin:auto;min-height:calc(100dvh - var(--h));display:grid;grid-template-rows:auto 1fr auto}
+.pg{display:flex;gap:12px;align-items:center;padding:6px 16px}.pg div{flex:1;height:12px;border-radius:6px;background:var(--soft);overflow:hidden}.pg i{display:block;height:100%;background:var(--red);border-radius:6px;transition:width .3s}.pg button{padding:6px 12px;min-height:44px;font-size:14px}
+.mid{padding:0 16px 10px;display:grid;gap:8px;align-content:start}.num .fig{max-height:clamp(166px,27dvh,300px)}.mid .mut{font-size:14px;line-height:1.3}
+@media(max-height:660px){.num .fig{max-height:132px}.num .fig.gd{max-height:160px}.qcm .fig{max-height:152px}.pave button{min-height:42px}.mid .big{margin-block:8px}}
+.q{font-size:18px;line-height:1.45;font-weight:400}
+.ops{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.ops.c1{grid-template-columns:minmax(0,1fr)}.ops.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.ops button{min-height:50px;padding:8px 10px;line-height:1.3}.ops button[aria-pressed=true]{border-color:var(--red);background:var(--soft)}
+.ops.ct button{font-size:22px}.ops button:disabled{opacity:1}.ops .ok{border-color:var(--blue)!important;background:var(--okb)!important;border-width:3px}.ops .ko{border-style:dashed;border-color:var(--ink)!important}
+.in{display:flex;gap:10px;align-items:center}.in input{flex:1;font:600 24px Lexend,sans-serif;height:52px;padding:0 14px;border:2px solid var(--mut);border-radius:14px;background:var(--bg);color:var(--ink)}.in input::placeholder{font-size:18px;font-weight:400;color:var(--mut);opacity:1}.in span{font-size:19px;font-weight:600}
+.bas{padding:8px 16px max(10px,var(--b));display:grid;gap:10px;border-top:1px solid var(--line);background:var(--bg);position:sticky;bottom:0}.bas.oui{background:var(--okb)}.bas.non{background:var(--nob)}.bas>button{width:100%}
+.pave{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.pave button{min-height:44px;padding:0;font-size:20px;border-radius:10px}.pave .l2{grid-column:span 3}
+@media(hover:hover) and (pointer:fine){.pave{display:none}}
+.fb{display:grid;gap:4px;font-size:15px;line-height:1.45;max-height:42dvh;overflow:auto}.fb h3{font-size:20px}
+/* synthèses : une fenêtre un peu plus haute, dont le dernier bouton reste visible */
+dialog.lg{padding-bottom:0;max-height:calc(100dvh - var(--h) - max(24px,var(--b) + 12px))}.bout{position:sticky;bottom:0;margin:0 -20px;padding:10px 20px 16px;background:var(--bg);border-top:1px solid var(--line)}.bout button{width:100%}.lst{display:grid;gap:10px}.lst>button{text-align:left;width:100%}
+@media(max-height:700px){.bas.non:has(>[data-a=syn]){grid-template-columns:1fr 1fr}.bas.non:has(>[data-a=syn])>div{grid-column:1/-1}.bas>[data-a=syn]{padding-inline:8px}}
+.sy{display:grid;gap:14px}.sy h3{font-size:16.5px;line-height:1.3;margin:0 0 4px}.sy p,.sy ul,.sy ol{margin:0}.sy .bl{display:grid;gap:4px}.sy .bl>h3{margin:0}.sy .calc{font-weight:600}.sy mark{background:var(--nob);color:inherit;border-radius:6px;padding:1px 4px}.sy ul{padding-left:20px;display:grid;gap:3px}.sy ul li::marker{color:var(--red)}.sy ul.i8{margin-top:6px}.sy .syn{list-style:none;padding:0;display:grid;gap:8px;counter-reset:n}.sy .syn li{display:grid;grid-template-columns:30px 1fr;column-gap:12px;align-items:center;line-height:1.35;min-height:30px;counter-increment:n}.sy .syn li::before{content:counter(n);grid-row:auto;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}.sy .syn small{display:block;color:var(--mut);line-height:1.35}.sy .cal{display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:3px;font-size:18px;font-weight:600;line-height:1.5}.sy .cal span:nth-child(odd):not(mark){color:var(--mut)}.sy .exs{background:var(--soft);border-radius:14px;padding:10px 14px;display:grid;gap:6px}.sy .exs h3{margin:0}.sy .exs small{color:var(--mut);line-height:1.35}.sy .att{background:var(--nob);border-radius:14px;padding:10px 14px}.sy .att>b{display:block;font-size:16.5px;line-height:1.3;margin-bottom:2px}.sy .att p+p{margin-top:6px}.sy .att small{line-height:1.3}.sy>div{display:grid;gap:8px}.sy .lgd{text-align:center;line-height:1.4}.sy .ct{text-align:center;font-weight:600;margin-top:-4px!important}.sy .gd1{font-size:19px;font-weight:600;text-align:center}.sy .voc{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:start;text-align:center;font-size:20px;font-weight:600;line-height:1.3}.sy .voc h3{grid-column:1/-1;text-align:left}.sy .voc small{display:block;font-weight:400;font-size:14px;color:var(--mut)}.sy .voc i{font-style:normal;color:var(--mut)}
+/* tableaux : sg = symbole et sens ; fc = français et calcul ; im = figure et notation ; t3 = trois colonnes ; d2 = deux dessins côte à côte */
+.sy .tb{display:grid;border-top:1px solid var(--line)}.sy .tb>div{padding:6px 0;border-bottom:1px solid var(--line);line-height:1.4;align-self:stretch;display:block}.sy .tb small{display:block;color:var(--mut);line-height:1.35}.sy .sg{grid-template-columns:auto 1fr}.sy .sg>div:nth-child(odd){font-weight:700;padding-right:14px}.sy .fc{grid-template-columns:1fr auto}.sy .fc>div:nth-child(even){padding-left:12px}.sy .fd{grid-template-columns:42% 1fr}.sy .fl{grid-template-columns:auto 1fr}.sy .fl>div:nth-child(odd){padding-right:16px}.sy .t3{grid-template-columns:1fr 1fr 1fr}.sy .im{grid-template-columns:104px 1fr;column-gap:12px}.sy .im>div{display:grid;align-content:center}.sy .im>div:nth-child(even){display:block;align-self:center;border:0}.sy .im>div:nth-child(odd){border:0}.sy .im{border:0;gap:6px 12px}.sy .im .fig{padding:2px;border-radius:10px}.sy .nt{display:block;font-size:17px}.sy .hh{line-height:1.7!important}.sy .hh>div{line-height:1.7!important}.sy .d2{grid-template-columns:1fr 1fr;gap:10px 12px;border:0}.sy .d2>div{border:0;padding:0;line-height:1.35}.sy .d2 .fig{padding:2px;border-radius:10px;margin-bottom:3px}.sy .d2 .nt{line-height:1.3}.sy .fu{grid-template-columns:1fr}.sy .fu>div:nth-child(odd){border:0;padding-bottom:0}.sy .c2{display:grid;grid-template-columns:1fr 1fr}.sy .sg.not>div:nth-child(odd){font-weight:600;font-size:18px}
+.sy .fig .s0{fill:#fff;stroke:#1f1315;stroke-width:1.6}.sy .fig .s1{fill:#fbeeee;stroke:#1f1315;stroke-width:1.6}.sy .fig .s2{fill:#f3d3d6;stroke:#1f1315;stroke-width:1.6}.sy .fig .s3{fill:#e9b3b8;stroke:#1f1315;stroke-width:1.6}.sy .fig .sec{fill:#ffd43b;stroke:#1f1315;stroke-width:1.4}.sy .fig .sec2{fill:#f3d3d6;stroke:#1f1315;stroke-width:1.4}.sy .fig .cst{stroke:#8d7b7e;stroke-width:1.8;fill:none;stroke-linecap:round}.sy .fig .sig{font-size:22px;font-weight:700}.sy .fig .gu{stroke:#8d7b7e;stroke-width:1.5;stroke-dasharray:4 4;fill:none;stroke-linecap:round}
+@media(max-width:350px){.sy{font-size:15px}.sy .im{grid-template-columns:78px 1fr;column-gap:10px}.sy .nt{font-size:15px}.sy .d2{gap:10px 8px}.sy .d2 .hh{font-size:14px}.sy .voc small{font-size:13px}}
+/* ouverture (si le script ne démarre pas, elle s'efface toute seule) */
+#ouv{position:fixed;inset:0;z-index:60;background:#c8202f;touch-action:none;animation:ouv .2s 8s forwards}#ouv.fin{opacity:0;transition:opacity .2s}@keyframes ouv{to{opacity:0;visibility:hidden}}@media(prefers-reduced-motion:reduce){#ouv{display:none}}
+#ouv svg{display:block;width:100%;height:100%}#ouv .m path{fill:none;stroke:#1f1315;stroke-width:58;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;visibility:hidden}
+/* le site : fichiers du cours dans les ressources, recherche, et colonne centrée sur un ordinateur */
+.ong{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}
+.gr a{min-height:46px;display:flex;align-items:center;gap:10px;padding:6px 2px;line-height:1.25;color:inherit;text-decoration:none;font-weight:600}.gr a+a{border-top:1px solid var(--line)}.gr a>span:last-of-type{flex:1;overflow-wrap:anywhere}.gr a small{padding:0;font-weight:400}.gr>b svg{width:22px;height:22px;stroke:#fff}
+.neuf{display:inline-block;background:var(--yel);color:#1f1315;border-radius:8px;padding:1px 7px;font-size:13px;margin-left:8px}
+.cher{width:100%;height:48px;font:400 16px Lexend,sans-serif;padding:0 14px;border:2px solid var(--mut);border-radius:14px;background:var(--bg);color:var(--ink)}.cher::placeholder{color:var(--mut);opacity:1}
+[hidden]{display:none!important}
+@media(hover:hover){button:not(:disabled):not(.go):not(.rond):not(.an):hover,.gr a:hover{background-color:var(--soft)}.scn nav .vu:hover,#po-cmd #po-jouer:hover{background:var(--red)!important}.rond:hover{box-shadow:0 0 0 5px var(--soft)}}
+@media(min-width:700px){body{background:var(--soft)}#app{max-width:600px;min-height:100dvh;margin:auto;background:var(--bg);border-inline:1px solid var(--line)}.fixe.sol{left:50%;right:auto;width:598px;transform:translateX(-50%)}}
+</style></head><body>
+<div id="ouv" aria-hidden="true"><svg viewBox="-626 -686 2276 2276" preserveAspectRatio="xMidYMid slice"><g class="s" transform="translate(0 330)"><circle cx="512" cy="338" r="250" fill="#ffd43b"/><g class="m" transform="translate(54.8 33.8) scale(.9)"><path pathLength="1" d="M344 288C354 234 384 212 430 212H438L512 316L586 212H594C628 212 650 209 664 198"/><path pathLength="1" d="M438 214C438 318 424 404 382 478"/><path pathLength="1" d="M586 214C586 300 586 372 596 424C606 474 640 486 672 462"/></g></g><path fill="#9c1522" d="M-2000 1300C-1200 1010 -700 806 0 700C260 660.6 380 641.5 512 641.5S764 660.6 1024 700C1724 806 2224 1010 3024 1300V2400H-2000Z"/><path class="r" fill="#fff"/></svg></div>
+<main id="app"></main><dialog id="fen" aria-labelledby="ft"></dialog>
+<script src="assets/site.js"></script>
+<script src="exercices.js"></script>
+<script src="animations.js"></script>
+<script>{
+// ---------- Données de l'élève (gardées sur son appareil) ----------
+const CLE='maths-du-jour-2',app=document.getElementById('app'),fen=document.getElementById('fen');
+const neuf=()=>({an:null,auto:null,vu:{},et:{},niv:{},jours:[],qj:null,ask:null,dec:0,hist:{},rate:{},rap:{on:false,h:'17:00'},vib:true,son:true,mode:'',ens:false});
+let D=neuf(),S=null,E_='chemin';                     // D : progression ; S : série en cours ; E_ : écran
+// ---------- Le téléphone (seulement dans l'application installée ; sur une page web, X vaut null) ----------
+const cap=window.capacitorExports,X=cap?.Capacitor.isNativePlatform()?Object.fromEntries([['app','App'],['vib','Haptics'],['rap','LocalNotifications'],['mem','Preferences'],['ecran','SplashScreen'],['theme','Apparence']].map(([k,n])=>[k,cap.registerPlugin(n)])):null;
+const android=X&&cap.Capacitor.getPlatform()==='android';
+const ecrire=(k,t)=>{try{t===null?localStorage.removeItem(k):localStorage.setItem(k,t)}catch(e){}if(X)(t===null?X.mem.remove({key:k}):X.mem.set({key:k,value:t})).catch(()=>{})};
+const relire=async k=>{let t=null;if(X)try{t=(await X.mem.get({key:k})).value}catch(e){}if(t===null)try{t=localStorage.getItem(k)}catch(e){}return t};
+const save=()=>ecrire(CLE,JSON.stringify(D));
+const garder=()=>ecrire(CLE+'-serie',S&&E_==='jeu'&&S.mode!=='voir'?JSON.stringify({S,j:jour()}):null);     // pour reprendre une série interrompue
+const vibre=t=>{if(X&&D.vib)X.vib.notification({type:t}).catch(()=>{})};
+// Clair, sombre, ou comme l'appareil (''). Sur le téléphone, l'heure et la batterie, en haut de l'écran, suivent aussi.
+const apparence=()=>{const m=D.mode||'';if(m)document.documentElement.dataset.mode=m;else delete document.documentElement.dataset.mode;
+  if(X)Promise.resolve(android?cap.SystemBars?.setStyle({style:{dark:'DARK',light:'LIGHT'}[m]||'DEFAULT'}):X.theme.choisir({mode:m})).catch(()=>{})};
+const ens=()=>!!D.ens;                                // outils de l'enseignant : cachés ; adresse du site suivie de ?enseignant pour les voir, ?enseignant=non pour les cacher
+// Rappels : les 14 prochains jours, à l'heure choisie, sauf aujourd'hui si l'élève a déjà travaillé
+const MOTS=['Tes questions du jour t’attendent.','Une petite série de maths ?','8 questions, et c’est fait pour aujourd’hui.'];
+let file=Promise.resolve();
+const planifier=()=>file=file.then(async()=>{if(!X)return;await X.rap.cancelAll();if(!D.rap.on)return;
+  if(android)await X.rap.createChannel({id:'rappel',name:'Rappel quotidien',importance:3});
+  const [h,m]=D.rap.h.split(':').map(Number),fait=D.jours.includes(jour()),l=[];
+  for(let i=0;i<14;i++){const at=new Date();at.setDate(at.getDate()+i);at.setHours(h,m,0,0);if(at>new Date()&&!(i===0&&fait))l.push({id:i+1,title:'Maths en chemin',body:MOTS[(jour()+i)%MOTS.length],schedule:{at,allowWhileIdle:true},isExactNotification:false,...(android?{channelId:'rappel'}:{})})}
+  await X.rap.schedule({notifications:l})}).catch(()=>{});
+const jour=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)+D.dec};
+const P=k=>PARTIES.find(p=>p.cle===k),N=id=>NOTIONS.find(x=>x.id===id),deNotion=id=>PARTIES.find(p=>p.notions.includes(id));
+// Années : chaque chapitre porte la sienne (an:2, an:3 ; sans indication, c'est la S1). Chaque année a son chemin ; les jours de travail sont communs.
+const VIDES=false;                                    // une année apparaît si elle a des chapitres dans l'application ou un cours de maths sur le site
+const NOMS_AN=['','1<sup>re</sup> secondaire','2<sup>e</sup> secondaire','3<sup>e</sup> secondaire'],anCh=c=>CHAPITRES.find(x=>x.id===c).an||1;
+const chapitres=(a=D.an||1)=>CHAPITRES.filter(c=>(c.an||1)===a),parties=(a=D.an||1)=>PARTIES.filter(p=>anCh(p.ch)===a),ANNEES=[1,2,3].filter(a=>VIDES||chapitres(a).length||SITE.maths(a));
+const vues=a=>parties(a).filter(p=>D.vu[p.cle]),avant=()=>PARTIES.filter(p=>D.vu[p.cle]&&anCh(p.ch)<(D.an||1)),dispo=()=>[...vues(),...avant()];     // vues cette année ; vues les années précédentes ; les deux
+const etat=id=>D.niv[id]||{f:0,due:0,der:-1},et=k=>D.et[k]||{n:0,p:0,dg:-1,dp:-1};
+const revoir=k=>Math.min(...P(k).notions.map(id=>etat(id)).filter(x=>x.der>=0).map(x=>x.due))-jour(),due=k=>revoir(k)<=0;     // jours avant la prochaine révision ; Infinity si la partie n'a jamais été travaillée
+const melange=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const nb=x=>String(x).replace('.',',').replace('-','−').replace(/\d{5,}/,(z,i,s)=>/[\d,]/.test(s[i-1]||'')?z:z.replace(/\B(?=(\d{3})+$)/g,'\u202f')),pl=(k,m)=>`${k} ${m}${k>1?'s':''}`;
+// ---------- Répétition espacée : la force f (0 à 5) fixe le délai avant la prochaine révision ----------
+const DELAI=[1,1,2,4,8,16];
+function note(id,ok){const e={...etat(id)},j=jour();
+  if(!ok){e.f=Math.max(0,e.f-1);e.due=j+1}else if(e.due<=j&&e.der!==j){e.f=Math.min(5,e.f+1);e.due=j+DELAI[e.f]}
+  e.der=j;D.niv[id]=e}
+// ---------- Séries ----------
+const niveauRev=k=>{const e=et(k);return e.p?e.n-e.p+1:Math.min(3,e.n+1)};          // l'étoile pâle la plus basse, sinon l'étoile suivante
+const retenir=(k,q)=>{D.hist[k]=[...(D.hist[k]||[]),q.emp].slice(-80)};
+function reviser(k,L,test){const r=D.rate[k]&&D.rate[k].L===L?D.rate[k].cles:[],ids=r.map(c=>c.split('-')[0]),l=P(k).notions;     // une série ratée recommence par les types ratés
+  const ordre=melange(l).sort((a,b)=>etat(a).f-etat(b).f);for(let i=0;ids.length<8;i++)ids.push(ordre[i%l.length]);
+  const a=ids.slice(0,Math.min(8,r.length)),b=melange(ids.slice(a.length,8));
+  S={mode:'rev',k,L,test,file:CREER_SERIE([...a,...b].map(id=>({id,L})),{evite:D.hist[k]||[],reprendre:r}),i:0,ok:0,tot:8,rep:null,fait:null,bilan:{},rates:[],repris:0};E_='jeu';bloque=false;fen.close();garder();dessiner()}
+const parUrgence=l=>{const j=jour();return melange(l.flatMap(p=>p.notions)).sort((a,b)=>{const x=etat(a),y=etat(b);return(x.due>j)-(y.due>j)||x.f-y.f})};
+function duJour(){const l=parUrgence(vues()),v=parUrgence(avant()),n=v.length?Math.min(6,2*l.length):8;      // 6 questions de l'année et 2 des années précédentes ; davantage de révision tant que l'année a peu de notions
+  let r=[...Array.from({length:n},(_,i)=>l[i%l.length]),...Array.from({length:8-n},(_,i)=>v[i%v.length])];
+  if(!v.length&&new Set(r.map(id=>N(id).ch)).size<2){const a=l.find(id=>N(id).ch!==N(r[0]).ch);if(a)r[7]=a}
+  if(v.length)r=melange(r);
+  for(let e=0;e<200&&r.some((x,i)=>i&&x===r[i-1]);e++)r=melange(r);
+  const ev=[...new Set(r.map(id=>deNotion(id).cle))].flatMap(k=>D.hist[k]||[]);
+  S={mode:'jour',file:CREER_SERIE(r.map(id=>({id,L:Math.max(1,et(deNotion(id).cle).n)})),{evite:ev}),i:0,ok:0,tot:8,rep:null,fait:null,bilan:{},rates:[],repris:0,palies:[]};E_='jeu';bloque=false;garder();dessiner()}
+// ---------- Étoiles ----------
+const ETO='M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.8L12 17.7 5.9 21l1.2-6.8-5-4.8 6.9-.9z';
+// Cadenas des parties et des chapitres pas encore vus ; coche des questions du jour déjà faites
+const CADENAS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 11V7.6a4.8 4.8 0 0 1 9.6 0V11" style="fill:none;stroke:currentColor;stroke-width:2.6"/><rect x="4.4" y="10.4" width="15.2" height="11" rx="2.8" fill="currentColor"/></svg>',COCHE='<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#fff"/><path d="M9 16.6l4.8 4.8L23 11.8" style="stroke:var(--red)" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+// Flèche qui tourne : partie déjà travaillée, à revoir aujourd'hui
+const REV='<svg class="rev" viewBox="0 0 29 29" aria-hidden="true"><circle cx="14.5" cy="14.5" r="13"/><g transform="translate(6.2 6.4) scale(.68)"><path d="M21 12a9 9 0 1 1-9-9c2.5 0 4.9 1 6.7 2.7L21 8"/><path d="M21 2.6V8h-5.4"/></g></svg>';
+const ouvert=c=>PARTIES.some(p=>p.ch===c&&D.vu[p.cle]);
+const etoiles=k=>{const e=et(k),t=e.n?`${pl(e.n,'étoile')} sur 3${e.p?`, dont ${e.p} pâle${e.p>1?'s':''}`:''}`:'Aucune étoile sur 3';return`<span class="et" role="img" aria-label="${t}">${[1,2,3].map(i=>`<svg viewBox="0 0 24 24" class="${i>e.n?'':i>e.n-e.p?'p':'g'}" aria-hidden="true"><path d="${ETO}"/></svg>`).join('')}</span>`};
+function finSerie(){const j=jour(),r={};if(!D.jours.includes(j)&&!S.test)D.jours.push(j);if(S.mode==='jour')D.qj=j;
+  if(S.mode==='rev'){const k=S.k,e={...et(k)},sans=S.ok===S.tot;
+    if(S.rates.length)D.rate[k]={L:S.L,cles:[...new Set(S.rates)].slice(0,4)};else if(D.rate[k]&&D.rate[k].L===S.L)delete D.rate[k];
+    if(sans&&!S.test){if(e.p&&S.L===e.n-e.p+1){e.p--;r.rallume=1}else if(!e.p&&S.L===e.n+1){if(e.dg===j)r.demain=1;else{e.n++;e.dg=j;r.gagne=1}}}
+    D.et[k]=e}
+  S.res=r;save();E_='fin';garder();planifier();if(r.gagne||r.rallume)vibre('SUCCESS')}
+// ---------- Écrans ----------
+const sem=()=>{const j=jour(),l=j-(j+3)%7;return`<div class="jours" role="img" aria-label="${pl(nbSem(),'jour')} de travail cette semaine">${'LMMJVSD'.split('').map((x,i)=>`<span class="${D.jours.includes(l+i)?'on':''} ${l+i===j?'now':''}">${x}</span>`).join('')}</div>`};
+const nbSem=()=>{const j=jour(),l=j-(j+3)%7;return D.jours.filter(x=>x>=l&&x<l+7).length};
+const coches=l=>`<div class="chk">${l.map(p=>`<label><input type="checkbox" data-p="${p.cle}" ${D.vu[p.cle]?'checked':''}><span>${p.nom}</span></label>`).join('')}</div>`;
+const suivantes=()=>{const r=[];for(const c of chapitres()){const l=PARTIES.filter(p=>p.ch===c.id),d=l.map(p=>!!D.vu[p.cle]).lastIndexOf(true);if(d>=0)r.push(...l.filter((p,i)=>i>d).slice(0,2),...l.filter((p,i)=>i<d&&!D.vu[p.cle]).slice(0,1))}
+  const c=chapitres().find(c=>PARTIES.every(p=>p.ch!==c.id||!D.vu[p.cle]));if(c)r.push(...PARTIES.filter(p=>p.ch===c.id).slice(0,2));return r.slice(0,4)};
+const outils=()=>`<details><summary>Outils de test (enseignant)</summary><div class="pile" style="padding-block:8px"><p class="mut"><small>Voir un exercice d’après son code dans le PDF, par exemple prio-2a.</small></p><form class="code" data-f="code"><input id="code" aria-label="Code de l’exercice" placeholder="prio-2a" autocapitalize="off" autocomplete="off"><button>Voir</button></form><p id="codeko" role="alert"></p><div class="end"><button data-a="j1">Avancer d’un jour</button><button data-a="j7">Avancer d’une semaine</button><button data-a="tout">Cocher toutes les parties</button><button data-a="raz">Tout effacer</button></div></div></details>`;
+const CHIP=()=>ANNEES.length>1?`<button class="an" data-a="annee" aria-label="Année : S${D.an}. Changer d’année">S${D.an}<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 5l4.5 4.5L11.5 5"/></svg></button>`:'';
+const CK='<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" style="fill:var(--red)"/><path d="M9 16.6l4.8 4.8L23 11.8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const listeAn=f=>`<div class="ans">${ANNEES.map(a=>{const o=f&&a===D.an,v=vues(a).length,t=!chapitres(a).length?'Pas encore de chapitre':!f?'':v?`${pl(v,'partie')}, ${pl(parties(a).reduce((x,p)=>x+et(p.cle).n,0),'étoile')}`:'Pas encore commencée';return`<button data-a="an" data-an="${a}" class="a${a} ${o?'oui':''}" ${o?'aria-current="true"':''}><b aria-hidden="true">S${a}</b><span>${NOMS_AN[a]}${t?`<small>${t}</small>`:''}</span>${o?CK:''}</button>`}).join('')}</div>`;
+// Les onglets du bas, et la page des ressources : par chapitre, puis par partie. Les parties pas encore vues sont en gris, mais elles s'ouvrent aussi.
+const MODES=[['','Automatique','<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/>'],['light','Clair','<circle cx="12" cy="12" r="4.2"/><path d="M12 2.500v2.200M12 19.300v2.200M2.500 12h2.200M19.300 12h2.200M5.300 5.300l1.500 1.500M17.200 17.200l1.500 1.500M5.300 18.700l1.500-1.500M17.200 6.800l1.500-1.500"/>'],['dark','Sombre','<path d="M20 14.200A8.300 8.300 0 0 1 9.800 4a8.300 8.300 0 1 0 10.200 10.200z"/>']];
+const REGL='<button class="ico" data-a="reglages" aria-label="Réglages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h9.5M20.5 7H21M3 17h.5M11.5 17H21"/><circle cx="16.5" cy="7" r="3.5"/><circle cx="7.5" cy="17" r="3.5"/></svg></button>';
+const ONG=[['chemin','accueil','Chemin','<circle cx="6" cy="18" r="3.2"/><circle cx="18" cy="6" r="3.2"/><path d="M9.2 18C16.5 18 7.5 6 14.8 6"/>'],['syntheses','syntheses','Ressources','<path d="M12 6.4C10.4 4.9 7.7 4.2 3.4 4.4v13.8c4.3-.2 7 .5 8.6 2 1.6-1.5 4.3-2.2 8.6-2V4.4c-4.3-.2-7 .5-8.6 2z"/><path d="M12 6.4v13.8"/>']];
+let autre_=null;                                      // cours ouvert dans l'onglet d'un autre cours (numérique…)
+const onglets=()=>`<nav class="ong" aria-label="Pages">${[...ONG,...SITE.autres().map(c=>['cours','cours',c.titre,SITE.ICONE,c.id])].map(([e,a,t,d,c])=>`<button data-a="${a}" ${c?`data-c="${c}"`:''} ${E_===e&&(!c||c===autre_)?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg><span>${t}</span></button>`).join('')}</nav>`;
+// Les ressources d'une partie : ses synthèses, puis ses animations. Chaque sorte a son logo.
+const SORTE={syn:['Synthèse','<span class="tu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6.2v18h11.600V6.800zM14 3v3.800h3.800M9.300 11.500h5.400M9.300 14.500h5.400M9.300 17.500h3"/></svg></span>'],anim:['Animation','<span class="tu vid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 6l9.500 6-9.500 6z"/></svg></span>']};
+const synth=k=>SYNTHESES.filter(s=>s.p===k),anims=k=>typeof ANIMATIONS=='undefined'?[]:ANIMATIONS.filter(a=>a.p===k),nbRes=k=>synth(k).length+anims(k).length;
+const listeRes=(k,fin='')=>[...synth(k).map(x=>['syn',x]),...anims(k).map(x=>['anim',x])].map(([t,x])=>`<button data-a="${t}" data-s="${x.id}" aria-label="${SORTE[t][0]} : ${x.t}">${SORTE[t][1]}<span>${x.t}</span>${fin}</button>`).join('');
+let plisN=null,cherche_='';                           // chapitres dépliés dans l'autre cours ; mots cherchés
+const PAGE=(titre,chip,ch,corps)=>`<div class="fiches"><div class="cap"><div class="col1"><div class="haut"><h1 tabindex="-1">${titre}</h1><span class="dr">${chip}${REGL}</span></div>${ch||''}</div></div><div class="col1 fic">${corps}<p id="rien" role="status" hidden style="padding-block:20px">Aucun résultat. Essaie avec un autre mot.</p></div><div class="fixe o seul">${onglets()}</div></div>`;
+function filtrer(){const c=document.getElementById('cherche');if(!c)return;if(c.value!==cherche_)c.value=cherche_;const m=SITE.cle(cherche_).split(' ').filter(Boolean),ok=t=>m.every(x=>SITE.cle(t).includes(x));let n=0;
+  app.querySelectorAll('.fic details').forEach(d=>{const s=d.querySelector('summary').textContent,tout=ok(s);let k=0;d.querySelectorAll('.gr').forEach(g=>{let v=0;g.querySelectorAll('button,a').forEach(b=>{const o=tout||ok(s+' '+(b.getAttribute('aria-label')||'')+' '+b.textContent);b.hidden=!o;v+=o});g.hidden=!v;k+=v});d.hidden=!!m.length&&!k&&!tout;n+=!d.hidden;const P_=E_==='cours'?plisN:plis;d.open=m.length?k>0:P_.has(d.dataset.c)});document.getElementById('rien').hidden=!!n}
+let plis=null;                                        // chapitres dépliés ; au départ, celui de la dernière partie vue
+const E={
+syntheses(){const l=chapitres(),cs=SITE.maths(D.an)?.chapitres||[],pris=new Set();plis??=new Set([vues().at(-1)?.ch||l[0]?.id||cs[0]?.id]);
+  const V='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>',bloc=(id,num,nom,nb,corps)=>`<details data-c="${id}" ${plis.has(id)?'open':''}><summary><span>${num===''?'':num+'. '}${nom}<small>${nb}</small></span>${V}</summary>${corps}</details>`;
+  let fic=l.map((c,i)=>{const p=PARTIES.filter(x=>x.ch===c.id&&nbRes(x.cle)),n=f=>p.reduce((a,x)=>a+f(x.cle).length,0),s=cs.find(x=>SITE.cle(x.titre)===SITE.cle(c.nom)),fs=s?.ressources||[];if(s)pris.add(s.id);
+    return p.length||fs.length?bloc(c.id,i+1,c.nom,[n(synth)&&pl(n(synth),'synthèse'),n(anims)&&pl(n(anims),'animation'),fs.length&&`${pl(fs.length,'fichier')} du cours`].filter(Boolean).join(', '),p.map((x,j)=>{const v=D.vu[x.cle];return`<div class="gr ${v?'':'f'}"><b>P.${x.partie}</b><div>${v||j&&!D.vu[p[j-1].cle]?'':'<small>Pas encore vu en classe</small>'}${listeRes(x.cle,'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>')}</div></div>`}).join('')+SITE.liste(fs,'ressources/'+c.id)):''}).join('');
+  fic+=cs.filter(c=>!pris.has(c.id)&&c.ressources.length).map((c,i)=>bloc(c.id,c.numero??'',SITE.esc(c.titre),pl(c.ressources.length,'fichier')+' du cours',SITE.liste(c.ressources,'ressources/'+c.id))).join('');
+  return PAGE('Ressources',CHIP(),fic&&SITE.CHERCHE,fic||`<p style="padding-block:28px">Les ressources de S${D.an} arriveront plus tard.</p>`)},
+// Un autre cours du site (numérique…) : la même page, avec seulement les fichiers
+cours(){const c=SITE.autres().find(x=>x.id===autre_),k=x=>c.id+'/'+x.id,l=c.chapitres,V='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>';if(!plisN){const x=l.find(y=>y.ressources.length);plisN=new Set(x?[k(x)]:[])}
+  return PAGE(`${SITE.esc(c.titre)} ${SITE.esc(c.niveau)}`,'',l.some(x=>x.ressources.length)&&SITE.CHERCHE,l.map(x=>`<details data-c="${SITE.esc(k(x))}" ${plisN.has(k(x))?'open':''}><summary><span>${x.numero==null||/^projet/i.test(x.titre)?'':x.numero+'. '}${SITE.esc(x.titre)}<small>${x.ressources.length?pl(x.ressources.length,'ressource'):'Bientôt des ressources ici'}</small></span>${V}</summary>${x.description?`<p class="mut" style="padding-bottom:6px">${SITE.esc(x.description)}</p>`:''}${SITE.liste(x.ressources,k(x))}</details>`).join(''))},
+annee(){return`<div class="col1 tete"><h1 tabindex="-1">En quelle année es-tu ?</h1><p>Tu pourras changer quand tu veux.</p></div><div class="col1" style="padding-bottom:24px">${listeAn()}</div>`},
+debut(){return`<div class="col1 tete"><div class="haut"><h1 tabindex="-1">Qu’as-tu déjà vu en classe ?</h1>${CHIP()}</div><p>Coche les parties que tu as travaillées. L’application te posera des questions ${avant().length?'sur celles-là, et quelques-unes sur les années précédentes':'seulement sur celles-là'}.</p></div>
+ <div class="col1 pile" style="gap:26px;padding-bottom:20px">${chapitres().map((c,i)=>`<section><h2>${i+1}. ${c.nom}</h2>${coches(PARTIES.filter(p=>p.ch===c.id))}</section>`).join('')}</div>
+ <div class="fixe"><div class="col1"><button class="go" data-a="ok" ${dispo().length?'':'disabled'}>C’est parti</button></div></div>`},
+semaine(){return`<div class="col1 tete pile"><h1 tabindex="-1">As-tu avancé en classe ?</h1><p>Coche ce que tu as vu de nouveau.</p>${coches(suivantes())}<button class="go" data-a="ok">Continuer</button><button data-a="ok">Rien de nouveau</button><button data-a="debut">Voir tous les chapitres</button></div>`},
+chemin(){const W=Math.min(480,app.clientWidth||360),j=jour(),G=W*.27,Dr=W*.73,nd=[];let y=20;
+  chapitres().forEach((c,ci)=>{y+=nd.length?78:56;nd.push({c,ci,r:56,y});y+=56;PARTIES.filter(p=>p.ch===c.id).forEach((p,i)=>{y+=i?92:86;nd.push({p,i,r:42,y});y+=42})});
+  nd.forEach((n,i)=>{n.x=i%2?Dr:G;n.g=!(i%2)});const H=y+70;
+  const arcs=nd.slice(1).map((b,i)=>{const a=nd[i],x=b.x+(b.x>a.x?-b.r:b.r)*1.02,y0=a.y+a.r;return`<path ${(b.c?ouvert(b.c.id):D.vu[b.p.cle])?'':'class="f"'} d="M${a.x} ${y0}A${Math.abs(x-a.x)} ${b.y-y0} 0 0 ${b.x>a.x?0:1} ${x} ${b.y}"/>`}).join('');
+  const nom=(n,t,c)=>`<span class="nomr ${c} ${n.g?'':'d'}" style="top:${n.y+(n.c&&!n.ci?-22:9)}px;${n.g?`left:${n.x+n.r+12}px;right:12px`:`right:${W-n.x+n.r+12}px;left:12px`}">${t}</span>`;
+  const ici=nd.map(n=>{if(n.c){const l=PARTIES.filter(p=>p.ch===n.c.id),s=l.reduce((a,p)=>a+et(p.cle).n,0),o=ouvert(n.c.id);return`<button class="rond grand ${o?'':'ferme'}" data-a="chap" data-c="${n.c.id}" aria-label="Chapitre ${n.ci+1} : ${n.c.nom}.${o?'':' Fermé : pas encore vu en classe'}" style="left:${n.x}px;top:${n.y}px">${o?'':CADENAS}${n.ci+1}</button>${nom(n,`${n.c.nom}<small>${o?`${s}/${3*l.length} étoiles`:'Pas encore vu'}</small>`,o?'c':'c f')}`}
+    const v=D.vu[n.p.cle];return`${v?etoiles(n.p.cle).replace('class="et"',`class="et" style="left:${n.x}px;top:${n.y-n.r+1}px"`):''}<button class="rond petit ${v?'vu':'ferme'} ${v&&due(n.p.cle)?'due':''}" data-a="part" data-k="${n.p.cle}" aria-label="Partie ${n.i+1} : ${n.p.nom}. ${v?due(n.p.cle)?'À revoir aujourd’hui':'Vue en classe':'Fermée : pas encore vue en classe'}" style="left:${n.x}px;top:${n.y}px">${v?due(n.p.cle)?REV:'':CADENAS}P.${n.i+1}</button>${nom(n,n.p.nom,v?'':'f')}`}).join('');
+  const fait=D.qj===j,s=nbSem(),vide=!nd.length,q=dispo().length,av=[...new Set(avant().map(p=>'S'+anCh(p.ch)))].join(' et en ');
+  return`<div class="cap"><div class="col1"><div class="haut"><h1 tabindex="-1">Maths en chemin</h1><span class="dr">${CHIP()}${REGL}</span></div>${sem()}</div></div>
+  <div class="col1 obj"><p class="mut"><small>${s>=4?'Objectif de la semaine atteint : 4 jours.':`Objectif : 4 jours par semaine. Tu en as fait ${s}.`}</small></p></div>
+  ${vide?`<div class="col1 vide pile"><h2>Pas encore de chapitre en S${D.an}</h2><p>Les chapitres de S${D.an} arriveront plus tard.${q?` En attendant, les questions du jour reprennent ce que tu as vu en ${av}.`:''}</p></div>`:`<div class="chemin" style="width:${W}px;height:${H}px"><svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${arcs}</svg>${ici}</div>`}
+  <div class="col1" style="padding-bottom:${vide?120:16}px">${ens()?outils():''}</div>
+  <div class="fixe o ${vide?'sol':''}"><div class="col1"><button class="go ${fait&&q?'fait':''}" data-a="${q||!vide?'jour':'annee'}" ${q||vide?'':'disabled'}>${q?fait?`${COCHE}<span>Questions du jour<small>C’est fait. Tu peux refaire une série.</small></span>`:'Questions du jour':vide?'Changer d’année':'Choisis d’abord ce que tu as vu'}</button></div>${onglets()}</div>`},
+reglages(){return`<div class="col1 pile" style="padding-block:14px 28px;gap:26px"><div class="haut"><h1 tabindex="-1">Réglages</h1><button data-a="${orig}" data-c="${autre_||''}">Fermer</button></div>
+  ${X?`<section><label class="inter"><span><b>Rappel quotidien</b><small>Seulement si tu n’as pas encore travaillé ce jour-là.</small></span><input type="checkbox" role="switch" data-r="on" ${D.rap.on?'checked':''}></label>
+  ${D.rap.on?`<label class="inter"><b>Heure du rappel</b><input type="time" data-r="h" value="${D.rap.h}"></label>`:''}
+  <label class="inter"><span><b>Vibrations</b><small>À chaque réponse vérifiée.</small></span><input type="checkbox" role="switch" data-r="vib" ${D.vib?'checked':''}></label>
+  <div role="alert">${bloque?`<p class="avis" style="margin-top:12px">${BLOQ}</p>`:''}</div></section>`:''}
+  <section class="pile" style="gap:10px"><h2>Apparence</h2><div class="mod" role="group" aria-label="Apparence">${MODES.map(([m,t,d])=>`<button data-a="mode" data-m="${m}" aria-pressed="${(D.mode||'')===m}"><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>${t}</button>`).join('')}</div><p class="mut"><small>Automatique : comme le réglage de ton appareil.</small></p></section>
+  <section class="pile"><h2>Ma progression</h2>${chapitres().length?'<button data-a="debut">Modifier ce que j’ai vu en classe</button>':''}<button data-a="raz">Effacer ma progression</button></section>
+  <section class="pile" style="gap:6px"><h2>Confidentialité</h2><p>${X?'Tes réponses et tes étoiles restent sur ton téléphone, et dans sa sauvegarde si elle est activée. L’application n’a pas de compte et n’envoie rien.':'Tes réponses et tes étoiles restent dans ce navigateur. Il n’y a pas de compte : pour retrouver ta progression, reviens avec le même navigateur, sur le même ordinateur.'}</p></section>
+  <p class="mut"><small>Monsieur Molle · ${SITE.esc(SITE.d.site?.sous_titre||'ISJ Ciney')}</small></p>
+  ${X?`<section><button class="vers" data-a="version">Version 1.0${D.ens?' · mode enseignant':''}</button>${D.ens?'<p class="mut"><small>Les outils se trouvent en bas du chemin et dans la fenêtre de chaque partie.</small></p>':''}</section>`:''}</div>`},
+jeu(){const q=S.file[S.i],f=S.fait,Nq=N(q.id),aq=anCh(Nq.ch),autre=aq!==(D.an||1);
+  const lab=S.mode==='voir'?`${q.cle} · niveau ${q.L}`:S.mode==='rev'?`${P(S.k).nom} · niveau ${S.L} sur 3`:`Questions du jour${autre?` · révision de S${aq}`:''}`;
+  return`<div class="play ${q.t}"><div class="pg"><button data-a="quitter">Quitter</button><div role="progressbar" aria-valuemin="0" aria-valuemax="${S.file.length}" aria-valuenow="${S.i}" aria-label="Avancement"><i style="width:${100*(S.i+(f?1:0))/S.file.length}%"></i></div><small>${S.i+1}/${S.file.length}</small></div>
+ <div class="mid"><p class="mut">${lab}${q.encore?' · on y revient':''}</p><h2 class="q" tabindex="-1">${q.q}</h2>${q.fig||''}
+ ${q.t==='qcm'?`<div class="ops c${q.col}${q.opts.every(o=>o[0].replace(/<[^>]*>/g,'').replace(/&\w+;/g,'x').length<3)?' ct':''}">${q.opts.map((o,i)=>`<button data-a="opt" data-i="${i}" aria-pressed="${S.rep===i}" ${f?'disabled':''} class="${f?(o[0]===q.rep?'ok':S.rep===i?'ko':''):''}">${o[0]}</button>`).join('')}</div>`
+ :`<div class="in"><input id="rep" ${matchMedia('(hover:hover) and (pointer:fine)').matches?'':'inputmode="none"'} autocomplete="off" aria-label="Ta réponse" placeholder="Ta réponse" ${f?'disabled':''}>${q.suf?`<span>${q.suf}</span>`:''}</div>`}</div>
+ <div class="bas ${f?(f.ok?'oui':'non'):''}"><div aria-live="polite">${f?`<div class="fb"><h3>${f.ok?'Juste !':'Pas encore'}</h3>${f.mot&&!q.expl.includes(f.mot)?`<p>${f.mot}</p>`:''}${f.ok?'':`<p>La bonne réponse est <b>${q.t==='qcm'?q.rep:(q.suf==='€'&&q.rep%1?q.rep.toFixed(2).replace('.',','):nb(q.rep))+(q.suf?(q.suf==='°'?'':'\u00a0')+q.suf:'')}</b>.</p>`}<p>${q.expl}</p>${S.mode==='jour'?`<p><small>${autre?`S${aq} · `:''}Chapitre ${chapitres(aq).findIndex(c=>c.id===Nq.ch)+1} · ${Nq.nom}</small></p>`:''}</div>`:''}</div>
+ ${q.t==='num'&&!f?`<div class="pave">${[1,2,3,4,5,6,7,8,9,0].map(c=>`<button data-a="t" data-t="${c}">${c}</button>`).join('')}<button data-a="t" data-t="s" aria-label="Changer le signe">+/−</button><button data-a="t" data-t="," aria-label="Virgule">,</button><button class="l2" data-a="t" data-t="e" aria-label="Effacer le dernier chiffre">Effacer</button></div>`:''}
+ ${f&&!f.ok&&SYNTHESE_DE(q)?`<button data-a="syn" data-s="${SYNTHESE_DE(q)}">Revoir la synthèse</button>`:''}<button class="go" id="val" data-a="${f?'suite':'valider'}" ${f||pret()?'':'disabled'}>${f?(S.mode==='voir'?'Autre exemple':S.i+1<S.file.length?'Continuer':'Voir le bilan'):'Vérifier'}</button></div></div>`},
+fin(){const j=jour(),r=S.res,b=Object.entries(S.bilan),bon=S.ok===S.tot,rev=S.mode==='rev',e=rev&&et(S.k);
+  const msg=rev?(S.test?(bon?'Série sans erreur. Mode essai : aucune étoile n’est donnée.':'Mode essai : les étoiles ne changent pas.'):r.gagne?`Tu gagnes l’étoile ${e.n} !`:r.rallume?'Ton étoile est rallumée !':r.demain?'Série sans erreur ! Prochaine étoile possible demain.':bon?'Série sans erreur !':'Il faut 8 sur 8 pour l’étoile, mais tu n’as rien perdu. La nouvelle série commence par ce que tu as raté, avec d’autres questions.'):(S.palies.length?`Une étoile pâlit : ${S.palies.map(k=>P(k).nom).join(', ')}. Une série sans erreur la rallume.`:bon?'Tout est juste. Ces notions reviendront plus tard.':'Ce que tu as raté reviendra dès demain.');
+  return`<div class="col1 pile" style="padding-block:28px"><h1 tabindex="-1">${S.ok} sur ${S.tot} du premier coup</h1>${rev?`<div class="gros">${etoiles(S.k)}</div><p class="mut">${P(S.k).nom} · niveau ${S.L} sur 3</p>`:''}<p>${msg}</p>
+  ${rev&&!bon?`<button class="go" data-a="encore">Recommencer ce niveau</button>`:''}<button class="${rev&&!bon?'':'go'}" data-a="accueil">Retour au chemin</button>
+  ${X&&!D.rap.on&&!D.rap.vu&&!S.test?`<div class="avis pile"><p><b>Un rappel chaque jour ?</b><br>À ${heure(D.rap.h)}, seulement si tu n’as pas encore travaillé ce jour-là.</p><button data-a="rapoui">Oui, rappelle-moi</button><button data-a="rapnon">Non merci</button></div>`:X&&bloque?`<p class="avis" role="alert">${BLOQ}</p>`:''}
+  <h2 style="margin-top:12px">Ce que tu as travaillé</h2><div>${b.map(([id,x])=>{const q=etat(id).due-j;return`<p style="padding:10px 0;border-bottom:1px solid var(--line)"><b>${N(id).nom}</b><br><small class="mut">${x[0]} sur ${x[1]}. ${q<=0?'À revoir aujourd’hui':q===1?'Revient demain':`Revient dans ${q} jours`}</small></p>`}).join('')}</div></div>`}};
+// ---------- Fenêtres ----------
+let anim=null;                                        // l'animation ouverte : elle s'arrête dès que sa fenêtre se ferme ou change
+const arreter=()=>{anim?.fermer();anim=null};
+function ouvrir(h,c=''){arreter();fen.className=c;fen.innerHTML=`<div class="pile">${h}</div>`;const t=fen.querySelector('h2');t.tabIndex=-1;t.autofocus=true;if(!fen.open)fen.showModal();t.focus({preventScroll:true});fen.scrollTop=0}     // une fenêtre s'ouvre sur son titre : sinon Safari choisit le premier bouton, l'entoure de bleu et fait défiler une longue fenêtre
+// Synthèses : depuis leur page, avant une série (depuis la partie) ou après une erreur (depuis la question), jamais pendant une question. data-ret : le bouton que le « retour » d'Android actionne
+const retour_=(k,vers)=>E_==='jeu'?'<button class="go" data-ret data-a="fermer">Revenir à la question</button>':`<button class="go" data-ret data-a="${vers}" data-k="${k}">Retour</button>`;
+const F={syns(k){const l=synth(k),a=anims(k);if(nbRes(k)<2)return l[0]?F.syn(l[0].id):F.anim(a[0].id);ouvrir(`<h2 id="ft">${P(k).nom}</h2><p>Choisis une synthèse${a.length?' ou une animation':''}.</p><div class="lst">${listeRes(k)}</div>${retour_(k,'part')}`)},
+ // Une animation remplit l'écran ; en la fermant, on revient d'où l'on vient (la liste de la partie, la page des ressources ou la question)
+ anim(id){const a=ANIMATIONS.find(x=>x.id===id);arreter();fen.className='anm';fen.innerHTML='';if(!fen.open)fen.showModal();
+  anim=a.monter(fen,{titre:a.t,son:D.son,surSon(v){D.son=v;save()},fermer:E_==='chemin'?`data-a="${nbRes(a.p)>1?'syns':'part'}" data-k="${a.p}"`:'data-a="fermer"'});const t=fen.querySelector('h2');t.tabIndex=-1;t.focus({preventScroll:true});fen.scrollTop=0},
+ syn(id){const s=SYNTHESES.find(x=>x.id===id),n=nbRes(s.p)>1;ouvrir(`<h2 id="ft" tabindex="-1" autofocus>${s.t}</h2><div class="sy">${s.l.map(x=>`<div>${x}</div>`).join('')}</div>${n&&E_==='jeu'?`<button data-a="syns" data-k="${s.p}">Autres ${anims(s.p).length?'ressources':'synthèses'} de cette partie</button>`:''}${E_==='syntheses'?F.lire_(s):`<div class="bout">${retour_(s.p,n?'syns':'part')}</div>`}`,'lg')},
+ // Depuis la page des ressources : réviser la partie (si elle est vue), revenir à la page, ou lire la synthèse suivante du chapitre
+ lire_(s){const l=SYNTHESES.filter(x=>P(x.p).ch===P(s.p).ch),x=l[l.indexOf(s)+1];return`${D.vu[s.p]?`<button data-a="rev" data-k="${s.p}" data-l="${niveauRev(s.p)}">Réviser cette partie</button>`:''}<div class="bout"><div class="${x?'deux':''}"><button data-ret data-a="fermer">Retour</button>${x?`<button class="go" data-a="syn" data-s="${x.id}">Suivante</button>`:''}</div></div>`},
+ part(k){const p=P(k),v=D.vu[k];if(!v)return ouvrir(`<h2 id="ft">${p.nom}</h2><p>Cette partie est encore fermée. L’as-tu déjà vue en classe ?</p><button class="go" data-a="vue" data-k="${k}">Oui, je l’ai vue</button><button data-a="fermer">Pas encore</button>`);
+  const e=et(k),L=niveauRev(k),j=jour(),q=revoir(k),rt=D.rate[k]&&D.rate[k].L===L;
+  ouvrir(`<h2 id="ft">${p.nom}</h2><div class="gros">${etoiles(k)}</div><p>${e.p?`Une étoile a pâli. Réussis une série de niveau ${L} sans erreur pour la rallumer.`:e.n===3?'Tu as les 3 étoiles. Tu peux continuer à t’entraîner au niveau 3.':e.dg===j?'Prochaine étoile possible demain. Tu peux déjà t’entraîner.':`Étoile ${L} : réussis une série de niveau ${L} sans erreur.`}</p>${q===Infinity?'':`<p class="mut"><small>${q<=0?'À revoir aujourd’hui.':q===1?'Prochaine révision demain.':`Prochaine révision dans ${q} jours.`}</small></p>`}
+  <button class="go" data-a="rev" data-k="${k}" data-l="${L}">${rt?`Recommencer le niveau ${L}`:'Réviser cette partie'}</button>${nbRes(k)?`<button data-a="syns" data-k="${k}">${anims(k).length?'Voir les ressources':synth(k).length>1?'Voir les synthèses':'Voir la synthèse'}</button>`:''}<button data-a="pasvue" data-k="${k}">Je ne l’ai pas encore vue</button><button data-a="fermer">Fermer</button>
+  ${ens()?`<details><summary>Essayer un niveau (enseignant)</summary><div class="end" style="padding-block:6px">${[1,2,3].map(l=>`<button data-a="rev" data-k="${k}" data-l="${l}" data-test="1">Niveau ${l}</button>`).join('')}</div></details>`:''}`)},
+ chap(c){const l=PARTIES.filter(p=>p.ch===c);ouvrir(`<h2 id="ft">${CHAPITRES.find(x=>x.id===c).nom}</h2><p>${ouvert(c)?'Coche ce que tu as vu en classe.':'Ce chapitre est encore fermé. Pour l’ouvrir, coche ce que tu as vu en classe.'}</p>${coches(l)}<button data-a="toutch" data-c="${c}">${l.every(p=>D.vu[p.cle])?'Tout décocher':'Tout cocher'}</button><button class="go" data-a="fermer">Terminé</button>`)},
+ annee(){ouvrir(`<h2 id="ft">Changer d’année</h2>${listeAn(1)}<p class="mut"><small>Tes étoiles sont gardées dans chaque année.</small></p><button data-a="fermer">Fermer</button>`)}};
+// ---------- Actions ----------
+const lire=s=>{s=String(s??'').replace(/[\s\u00a0\u202f]/g,'').replace(/[−–]/g,'-').replace(',','.');return/^[+-]?(\d+\.?\d*|\.\d+)$/.test(s)?+s:null};
+function pret(){const q=S.file[S.i];return q.t==='qcm'?S.rep!==null:lire(S.rep)!==null}
+// Le chemin s'ouvre à la dernière partie vue, ou à la partie k qu'on vient de travailler ; il reste en haut si elle est déjà visible
+function placer(k=vues().at(-1)?.cle){const e=k&&app.querySelector(`.rond[data-k="${k}"]`);if(!e)return;const r=e.getBoundingClientRect(),haut=app.querySelector('.cap').getBoundingClientRect().bottom,bas=app.querySelector('.fixe').getBoundingClientRect().top;if(r.bottom+40>bas)scrollTo(0,(r.top+r.bottom)/2-(haut+bas)/2)}
+function dessiner(foc=true,k){document.documentElement.dataset.an=D.an||1;app.innerHTML=E[E_]();filtrer();try{history.replaceState(null,'',E_==='syntheses'?'#ressources':E_==='cours'?'#'+autre_:location.pathname)}catch(e){}const r=document.getElementById('rep');if(r)r.value=S.rep??'';
+  if(foc){scrollTo(0,0);if(E_==='chemin')placer(k);if(r&&!S.fait&&matchMedia('(hover:hover) and (pointer:fine)').matches)r.focus();else app.querySelector('h1,h2')?.focus({preventScroll:true})}}
+function valider(){if(!pret()||S.fait)return;const q=S.file[S.i];let ok,mot='';
+  if(q.t==='qcm'){const o=q.opts[S.rep];ok=o[0]===q.rep;mot=ok?'':o[1]}else{const v=lire(S.rep);ok=Math.abs(v-q.rep)<1e-9;if(!ok)mot=(q.pieges.find(x=>Math.abs(x[0]-v)<1e-9)||[])[1]||''}
+  S.fait={ok,mot};if(S.mode!=='voir'){const k=deNotion(q.id).cle;retenir(k,q);if(!S.test)note(q.id,ok);
+    if(!q.encore){const b=S.bilan[q.id]||(S.bilan[q.id]=[0,0]);b[1]++;if(ok){b[0]++;S.ok++}}
+    if(!ok){if(!q.encore)S.rates.push(q.cle);
+      if(S.mode==='jour'){const e={...et(k)};if(e.n>e.p&&e.dp!==jour()){e.p++;e.dp=jour();D.et[k]=e;S.palies.push(k)}}
+      if(S.repris<4){S.repris++;const [x]=CREER_SERIE([{id:q.id,L:q.L}],{evite:[...(D.hist[k]||[]),...S.file.map(y=>y.emp)],reprendre:[q.cle]});S.file.push({...x,encore:true})}}     // la notion ratée revient en fin de série
+    save();garder()}
+  vibre(ok?'SUCCESS':'WARNING');dessiner(false);document.getElementById('val').focus({preventScroll:true})}
+let bloque=false,touches=0,orig='accueil';                             // notifications refusées ; touches sur le numéro de version ; page d'où l'on a ouvert les réglages
+const BLOQ='Les notifications sont bloquées. Autorise-les pour « Maths en chemin » dans les réglages de ton téléphone, puis réessaie.',heure=h=>h.replace(/^0/,'').replace(':00','\u00a0h').replace(':','\u00a0h\u00a0');
+async function rappel(oui){let ok=false;if(oui)try{ok=(await X.rap.requestPermissions()).display==='granted'}catch(e){}D.rap={...D.rap,on:ok,vu:1};bloque=oui&&!ok;save();planifier();if(E_==='reglages'||E_==='fin')dessiner(false)}
+async function regler(t){const r=t.dataset.r;if(r==='vib'){D.vib=t.checked;save();vibre('SUCCESS');return}if(r==='h'){if(t.value){D.rap.h=t.value;save();planifier()}return}
+  await rappel(t.checked)}
+function voir(cle){const n=NOTIONS.find(x=>x.types.flat().includes(cle));if(!n)return false;S={mode:'voir',cle,file:[n.type(cle)],i:0,ok:0,tot:1,rep:null,fait:null,bilan:{},rates:[],repris:0};E_='jeu';dessiner();return true}
+const maj_=()=>{const r=document.getElementById('rep');if(r)r.value=S.rep??'';document.getElementById('val').disabled=!pret()};
+const A={cours(t){S=null;cherche_='';if(autre_!==t.dataset.c)plisN=null;autre_=t.dataset.c;E_='cours';fen.close();garder();dessiner()},syntheses(){S=null;cherche_='';E_='syntheses';fen.close();garder();dessiner()},syn(t){F.syn(t.dataset.s)},anim(t){F.anim(t.dataset.s)},syns(t){F.syns(t.dataset.k)},vue(t){D.vu[t.dataset.k]=1;save();dessiner(false);F.part(t.dataset.k)},pasvue(t){delete D.vu[t.dataset.k];save();fen.close();dessiner(false)},fermer(){fen.close();dessiner(false)},
+ toutch(t){const l=PARTIES.filter(p=>p.ch===t.dataset.c),v=!l.every(p=>D.vu[p.cle]);l.forEach(p=>{if(v)D.vu[p.cle]=1;else delete D.vu[p.cle]});save();F.chap(t.dataset.c)},
+ part(t){F.part(t.dataset.k)},chap(t){F.chap(t.dataset.c)},rev(t){reviser(t.dataset.k,+t.dataset.l,!!t.dataset.test)},jour(){if(dispo().length)duJour()},encore(){reviser(S.k,S.L,S.test)},
+ annee(){F.annee()},
+ // Premier choix : les années précédentes sont cochées d'office (liste auto), et on peut encore se corriger tant qu'aucune série n'est faite. Ensuite, on ne fait que changer de chemin.
+ an(t){const a=+t.dataset.an,page=E_==='syntheses'?E_:'chemin';plis=null;if(D.an===null||D.auto&&!D.jours.length){(D.auto||[]).forEach(k=>delete D.vu[k]);D.auto=PARTIES.filter(p=>anCh(p.ch)<a&&!D.vu[p.cle]).map(p=>p.cle);D.auto.forEach(k=>D.vu[k]=1)}
+  D.an=a;fen.close();S=null;E_=chapitres().length&&!vues().length?'debut':page;if(E_!=='debut')D.ask??=jour();save();garder();dessiner()},
+ ok(){D.ask=jour();save();A.accueil()},debut(){E_='debut';dessiner()},accueil(){const k=S?.k;S=null;E_='chemin';fen.close();garder();dessiner(true,k)},quitter(){if(S.mode==='voir'||!S.i&&!S.fait)return A.accueil();ouvrir(`<h2 id="ft">Quitter la série ?</h2><p>Tes réponses sont gardées, mais cette série ne comptera pas pour aujourd’hui.</p><button class="go" data-a="fermer">Continuer la série</button><button data-a="accueil">Quitter</button>`)},
+ async reglages(){orig=E_==='syntheses'||E_==='cours'?E_:'accueil';E_='reglages';bloque=false;touches=0;dessiner();if(X&&D.rap.on)try{if((await X.rap.checkPermissions()).display!=='granted'){bloque=true;if(E_==='reglages')dessiner(false)}}catch(e){}},
+ rapoui(){rappel(true)},rapnon(){rappel(false)},
+ version(){if(++touches>=5){touches=0;D.ens=!D.ens;save();dessiner(false)}},
+ retour(){if(fen.open)(fen.querySelector('[data-ret]')||{click:A.fermer}).click();else if(E_==='jeu')A.quitter();else if(E_==='chemin'||E_==='annee'||E_==='debut'&&!dispo().length)X.app.minimizeApp();else if(E_==='debut'||E_==='semaine')A.ok();else if(E_==='reglages')A[orig]();else A.accueil()},     // bouton « retour » d'Android
+
+ mode(t){D.mode=t.dataset.m;save();apparence();app.querySelectorAll('.mod button').forEach(b=>b.setAttribute('aria-pressed',b===t))},
+ opt(t){S.rep=+t.dataset.i;app.querySelectorAll('.ops button').forEach((b,i)=>b.setAttribute('aria-pressed',i===S.rep));document.getElementById('val').disabled=false},
+ t(t){const c=t.dataset.t;let v=String(S.rep??'');if(c==='s')v=/^[-−]/.test(v)?v.slice(1):'−'+v;else if(c==='e')v=v.slice(0,-1);else if(c===',')v=v.includes(',')?v:(/\d$/.test(v)?v:v+'0')+',';else if(v.replace(/\D/g,'').length<9)v+=c;S.rep=v||null;maj_()},
+ valider,suite(){if(!S.fait)return;if(S.mode==='voir')return voir(S.cle);S.i++;S.rep=null;S.fait=null;if(S.i>=S.file.length)finSerie();else garder();dessiner()},
+ tout(){parties().forEach(p=>D.vu[p.cle]=1);D.ask??=jour();save();dessiner()},j1(){D.dec++;save();demarrer()},j7(){D.dec+=7;save();demarrer()},
+ raz(){ouvrir(`<h2 id="ft">Effacer ta progression ?</h2><p>Les parties cochées, les étoiles et les jours de travail seront effacés de cet appareil.</p><button class="go" data-a="raz2">Oui, tout effacer</button><button data-a="fermer">Annuler</button>`)},raz2(){D={...neuf(),rap:D.rap,vib:D.vib,son:D.son,mode:D.mode,ens:D.ens};save();fen.close();planifier();demarrer()}};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t&&!t.disabled)A[t.dataset.a](t);else if(e.target===fen)A.fermer()});
+document.addEventListener('toggle',e=>{const c=e.target.dataset?.c,l=E_==='cours'?plisN:plis;if(c&&l&&!cherche_&&e.target.isConnected)e.target.open?l.add(c):l.delete(c)},true);
+document.addEventListener('change',e=>{if(e.target.dataset?.r)return regler(e.target);const k=e.target.dataset?.p;if(!k)return;if(e.target.checked)D.vu[k]=1;else delete D.vu[k];save();const b=app.querySelector('[data-a=ok].go');if(b&&E_==='debut')b.disabled=!dispo().length;const c=fen.open&&fen.querySelector('[data-a=toutch]');if(c)c.textContent=PARTIES.every(p=>p.ch!==c.dataset.c||D.vu[p.cle])?'Tout décocher':'Tout cocher'});
+fen.addEventListener('cancel',()=>setTimeout(()=>dessiner(false)));fen.addEventListener('close',()=>{if(anim&&!fen.open){arreter();fen.innerHTML=''}});
+app.addEventListener('input',e=>{if(e.target.id==='cherche'){cherche_=e.target.value;filtrer();return}if(e.target.id==='rep'){S.rep=e.target.value;document.getElementById('val').disabled=!pret()}});
+app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='rep'){e.preventDefault();valider()}});
+app.addEventListener('submit',e=>{if(e.target.dataset.f==='code'){e.preventDefault();const c=document.getElementById('code').value.trim().toLowerCase();if(!voir(c))document.getElementById('codeko').textContent='Ce code n’existe pas. Exemple : prio-2a.'}});
+try{history.scrollRestoration='manual'}catch(e){}
+let larg=innerWidth;addEventListener('resize',()=>{if(innerWidth!==larg){larg=innerWidth;if(E_==='chemin')dessiner(false)}});
+// Le contour bleu aide ceux qui se servent d'un clavier : il apparaît après une touche, jamais quand on touche l'écran
+{const c=document.documentElement.classList;addEventListener('keydown',e=>{if(e.key==='Tab'||!e.target.matches?.('input'))c.add('clavier')},true);addEventListener('pointerdown',()=>c.remove('clavier'),true)}
+let vuLe=null,charge=false;document.addEventListener('visibilitychange',()=>{if(document.hidden||!charge)return;if((E_==='chemin'||E_==='syntheses')&&vuLe!==jour())demarrer();planifier()});     // l'application rouverte un autre jour
+// L'élève qui utilisait déjà l'application est en S1 ; avec une seule année proposée, on ne pose pas la question
+const anneeInitiale=()=>{if(D.an===null?D.ask!==null||Object.keys(D.vu).length||ANNEES.length<2:!ANNEES.includes(D.an))D.an=ANNEES[0]};
+function demarrer(){S=null;fen.close();vuLe=jour();anneeInitiale();E_=D.an===null?'annee':chapitres().length&&!vues().length&&D.ask===null?'debut':jour()-D.ask>=7&&suivantes().length?'semaine':'chemin';dessiner()}
+// Ouverture (1,8 s) : la route avance jusqu'à l'horizon, le soleil se lève et le M s'y écrit. Toucher l'écran la passe.
+function ouverture(o){
+  const f=x=>o.querySelector(x),so=f('.s'),ro=f('.r'),tr=[...o.querySelectorAll('.m path')],C=(x,d,l)=>Math.min(1,Math.max(0,(x-d)/l)),doux=x=>x*x*(3-2*x),pi=Math.PI;
+  const bas=Math.sqrt(Math.max(.06,(1138*innerHeight/Math.max(innerWidth,innerHeight)-194)/1e3))+.03;     // profondeur de la route au bas de l'écran ; 0 : l'horizon
+  const route=u0=>{const g=[],d=[],y0=1e3*u0*u0,R=1.4*(235*u0**1.9+3)+4;for(let i=0;i<=120;i++){const u=Math.max(u0,bas+.05-(bas+.05-u0)*(1-(1-i/120)**2)),y=1e3*u*u,c=512-315*u**1.2*Math.sin(3.3*pi*u),l=(235*u**1.9+3)*(u0>.01?Math.sqrt(1-(1-C(y,y0,R))**2):1);
+    g.push((c-l).toFixed(1)+' '+(646+y).toFixed(1));d.push((c+l).toFixed(1)+' '+(646+y).toFixed(1))}return`M${g.join('L')}L${d.reverse().join('L')}Z`};
+  const fin=()=>{if(o.className)return;o.className='fin';removeEventListener('keydown',fin);setTimeout(()=>o.remove(),200)};
+  let t0=null;const pas=t=>{if(o.className)return;t0??=t;const x=t-t0,a=C(x,40,820);ro.setAttribute('d',route(Math.max(0,bas*(1-.55*a-.45*doux(a)))));
+    so.setAttribute('transform',`translate(0 ${(330*(1-C(x,80,820))**3).toFixed(1)}) translate(512 338) scale(${(1+.05*Math.sin(pi*C(x,1200,260))).toFixed(4)}) translate(-512 -338)`);
+    tr.forEach((q,i)=>{const v=doux(C(x,[800,930,1020][i],[330,240,280][i]));q.style.visibility=v?'visible':'hidden';q.style.strokeDashoffset=1-v});x<1620?requestAnimationFrame(pas):fin()};
+  o.style.animation='none';o.onpointerdown=fin;addEventListener('keydown',fin);requestAnimationFrame(pas)}
+const h=window.claude?.hot;h?.snapshot?.(()=>({S,E_}));
+const go=async d=>{const chaud=d?.E_;try{D={...D,...JSON.parse(await relire(CLE)||'{}')}}catch(e){}
+  let s=null;try{s=JSON.parse(await relire(CLE+'-serie')||'null')}catch(e){}await SITE.pret;ANNEES.splice(0,3,...[1,2,3].filter(a=>VIDES||chapitres(a).length||SITE.maths(a)));charge=true;
+  {const q=new URLSearchParams(location.search).get('enseignant');if(q!==null){D.ens=q!=='non';save()}}anneeInitiale();apparence();
+  const [ou,ouCh]=decodeURIComponent(location.hash.slice(1)).split('/');
+  if(!d?.S&&s?.j===jour())d={S:s.S,E_:'jeu'};if(d?.S&&d.E_){vuLe=jour();S=d.S;E_=d.E_;dessiner(false)}else demarrer();
+  if(SITE.autres().some(c=>c.id===ou)){if(ouCh)plisN=new Set([ou+'/'+ouCh]);A.cours({dataset:{c:ou}});if(ouCh){plisN=new Set([ou+'/'+ouCh]);dessiner()}}else if(ou==='ressources'&&D.an!==null){if(ouCh)plis=new Set([ouCh]);A.syntheses()}
+  if(X){X.app.addListener('backButton',()=>A.retour());planifier()}
+  const o=document.getElementById('ouv'),image=()=>new Promise(r=>requestAnimationFrame(r)),delai=ms=>new Promise(r=>setTimeout(r,ms)),lever=()=>X?.ecran.hide().catch(()=>{});
+  if(!o||chaud||ou||matchMedia('(prefers-reduced-motion:reduce)').matches){o?.remove();if(X)await Promise.race([document.fonts.ready,delai(900)]);lever()}
+  else{await Promise.race([image().then(image),delai(400)]);lever();ouverture(o)}};
+h?.ready?h.ready(go):go(h?.data);
+}</script></body></html>

@@ -5,6 +5,20 @@ GitHub reconstruit le site, et le fichier apparaît chez les élèves 1 à 2 min
 
 ---
 
+## Le site et l'application
+
+Le site a la même disposition que **Maths en chemin** : le chemin et ses exercices, les ressources, et un onglet
+pour le numérique. Les élèves sans téléphone ni tablette travaillent donc comme les autres, sur un ordinateur.
+
+- Tes fichiers de maths apparaissent dans **Ressources**, sous les synthèses du chapitre qui porte **le même titre**
+  que dans l'application (`titre` dans `chapitre.json`). Un chapitre au titre différent est ajouté à la fin de la liste.
+- Un cours de maths sans chapitre dans l'application (S2 pour l'instant) a quand même son année et ses fichiers.
+- Outils de l'enseignant : ajoute `?enseignant` à l'adresse du site ; `?enseignant=non` les cache.
+- Quand les exercices de l'application changent, remplace ici `exercices.js`, `animations.js` et `angle/` par les nouveaux.
+  Ne remplace pas `index.html` par celui de l'application : celui du site contient en plus tes fichiers.
+
+---
+
 ## 1. Mettre le site en ligne (une seule fois, ~10 minutes)
 
 1. Crée un compte gratuit sur **github.com** (si tu n'en as pas encore).
@@ -110,9 +124,9 @@ Pour tes vidéos, mets-les plutôt sur YouTube (en « non répertoriée ») et a
 
 ## 5. Modifier les textes du site
 
-- Titre, sous-titre et message d'accueil : fichier **`site.json`**
+- Sous-titre (affiché dans les réglages) : fichier **`site.json`**
   (`jours_nouveau` = nombre de jours pendant lesquels l'étiquette « Nouveau » reste affichée).
-- Couleur principale : `--accent` au début de `assets/style.css`.
+- Les couleurs sont celles de l'application : une par année.
 
 ## 6. La page « Confidentialité » de Maths en chemin
 

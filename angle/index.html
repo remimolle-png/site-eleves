@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tracer un angle</title>
+<script>
+/* Réglages donnés par l'application (nom du cadre) : marge du bas, année, thème, son. Le reste du dialogue passe par des messages. */
+let REG={};try{REG=JSON.parse(name)||{}}catch{}
+{const r=document.documentElement;r.style.setProperty('--b',(+REG.bas||0)+'px');if(REG.an)r.dataset.an=REG.an;if(REG.theme)r.dataset.theme=REG.theme;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&parent!==self)parent.postMessage({anim:'fermer'},'*');if(e.key==='Tab'||e.key.startsWith('Arrow'))r.classList.add('clavier')});addEventListener('pointerdown',()=>r.classList.remove('clavier'),true)}
+</script>
+<style>
+@font-face{font-family:Lexend;font-weight:400;src:url(../polices/lexend-400.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-weight:600;src:url(../polices/lexend-600.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-weight:700;src:url(../polices/lexend-700.woff2) format("woff2")}
+/* les couleurs de l'application ; --pan : le fond des panneaux posés sur la scène, un rien transparent pour que le navigateur dessine toujours toute la scène */
+:root{color-scheme:light;--pan:#fffffffe;--red:#c8202f;--fil:#c8202f;--soft:#fbeeee;--bg:#fff;--ink:#1f1315;--mut:#6b5659;--line:#d9c8ca;--yel:#ffd43b;--blue:#1554b8;--a2:#0a7b7b;--f2:#0a7b7b;--a3:#54207f;--f3:#54207f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--pan:#1b1113fe;--red:#b01c2a;--fil:#e0616c;--soft:#2b1b1e;--bg:#1b1113;--ink:#f8eeee;--mut:#c5adb0;--line:#55404a;--blue:#8fb8ff;--a2:#0c6c6c;--f2:#45b5b1;--a3:#7547ab;--f3:#a784d8}}
+:root[data-theme=dark]{color-scheme:dark;--pan:#1b1113fe;--red:#b01c2a;--fil:#e0616c;--soft:#2b1b1e;--bg:#1b1113;--ink:#f8eeee;--mut:#c5adb0;--line:#55404a;--blue:#8fb8ff;--a2:#0c6c6c;--f2:#45b5b1;--a3:#7547ab;--f3:#a784d8}
+:root[data-an="2"]{--red:var(--a2)!important;--fil:var(--f2)!important}:root[data-an="3"]{--red:var(--a3)!important;--fil:var(--f3)!important}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;overflow:hidden;background:#fbeeee;color:var(--ink);font:400 17px/1.4 Lexend,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}h2,p{margin:0}h2{font-size:20px;line-height:1.25;font-weight:700}h2:focus{outline:0}
+button{font:600 17px/1.2 Lexend,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;min-height:52px;padding:0 16px;cursor:pointer;touch-action:manipulation}
+button:not(:disabled):active{transform:scale(.97)}button:disabled{opacity:.45}button.go{background:var(--red);border-color:var(--red);color:#fff;font-weight:700;font-size:18px}
+button svg{width:24px;height:24px;fill:currentColor;display:block}
+:focus-visible{outline:0}.clavier :focus-visible,.clavier .vit:has(:focus-visible){outline:3px solid var(--blue);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* la scène et ses étiquettes */
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#lab{position:fixed;inset:0;overflow:hidden;pointer-events:none}#lab>div{position:absolute;left:0;top:0;will-change:transform}
+#lab span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;background:#fff;color:#c8202f;font-weight:700;font-size:clamp(17px,1.7vw,26px);line-height:1;padding:7px 11px;border:2.5px solid #1f1315;border-radius:11px}
+#lab .big span{background:none;border:0;font-size:clamp(34px,3.4vw,54px);-webkit-text-stroke:8px #fff;paint-order:stroke fill}#lab .blue span{color:#1554b8}#lab .calc span{color:#1f1315;font-size:clamp(23px,2.6vw,40px);padding:12px 16px;border-radius:14px}
+#lab .ring span{display:none}#lab .ring::before{content:"";box-sizing:border-box;position:absolute;width:50px;height:50px;margin:-25px;border:4px solid #c8202f;border-radius:50%}
+#lab i{position:absolute;height:3px;background:#1f1315;transform-origin:0 50%;border-radius:2px}
+#lab .poi::before{width:38px;height:38px;margin:-19px;background:#ffd43b99;border:3px solid #1f1315;animation:pul 1.8s ease-in-out infinite}@keyframes pul{50%{transform:scale(1.16)}}
+/* les étapes, comme pour les poupées des nombres */
+#tete{position:fixed;left:0;right:0;top:0;background:var(--pan);border-bottom:1px solid var(--line);padding:8px max(16px,calc((100% - 528px)/2)) 10px}
+nav{display:flex;align-items:center}nav i{flex:1;height:4px;background:linear-gradient(90deg,var(--fil) var(--k,0%),var(--line) var(--k,0%))}
+nav button{flex:none;width:46px;height:46px;min-height:0;padding:0;border-radius:50%;border:3px solid var(--mut);color:var(--mut);font-weight:700;font-size:19px}nav .vu{background:var(--red);border-color:var(--red);color:#fff}nav [aria-current]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--yel)}
+/* le panneau du bas : le choix de l'amplitude, la méthode, ou la légende et les commandes */
+.pan{position:fixed;left:0;right:0;bottom:0;background:var(--pan);border-top:1px solid var(--line);padding:14px max(16px,calc((100% - 528px)/2)) max(14px,var(--b))}
+.ran{display:flex;align-items:center;gap:10px}
+#choix .val{justify-content:space-between;margin-top:6px}#choix .val button{width:58px;padding:0;font-size:28px;font-weight:400}
+#val{font-size:50px;font-weight:700;line-height:1.1;color:var(--fil);font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer;touch-action:pan-y;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--red) var(--k,40%),var(--line) var(--k,40%))}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--red) var(--k,40%),var(--line) var(--k,40%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-12px;border-radius:50%;background:var(--bg);border:4px solid var(--red)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--bg);border:4px solid var(--red)}
+#choix .go{flex:1}.opt{justify-content:space-between;min-height:44px;margin-top:8px;font-size:16px}.opt+.opt{margin-top:0}
+.chk input{appearance:none;-webkit-appearance:none;flex:none;width:28px;height:28px;margin:0;border:2px solid var(--mut);border-radius:8px;display:grid;place-items:center}.chk input:checked{background:var(--red);border-color:var(--red)}.chk input:checked::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}.chk{justify-content:start;cursor:pointer}
+.vit{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;min-height:40px;padding:0 12px;border:2px solid var(--line);border-radius:12px;font-weight:600;font-size:16px;line-height:1;white-space:nowrap}.vit::after{content:"";width:7px;height:7px;border:solid;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.vit select{position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;opacity:0;cursor:pointer;font:400 17px Lexend,system-ui,sans-serif}
+#barre .t{min-height:40px;gap:8px}#titre{flex:1;font-size:19px;line-height:1.2;font-weight:700}#ang{min-height:40px;padding:0 12px;border-radius:12px;color:var(--fil);font-size:17px}
+#txt{min-height:4.2em;padding-block:8px 6px;display:grid;align-content:center;text-align:center;text-wrap:balance}
+.cmd button{flex:none;width:60px;padding:0;display:grid;place-items:center}.cmd .go{flex:1;display:flex;align-items:center;justify-content:center;gap:10px}
+#methode button{width:100%;margin-top:10px}#methode .m{display:flex;align-items:center;gap:14px;padding:8px 14px;text-align:left;color:var(--fil);font-size:19px}#methode .m b{display:block;color:var(--ink);font-size:17px;font-weight:600}#methode .m svg{width:72px;height:64px;flex:none;fill:none}#methode .m svg .n{stroke:var(--ink)}#methode .r{border-color:transparent;color:var(--mut);min-height:44px}
+/* angle BAC : le chapeau */
+.nb{white-space:nowrap}.hat{position:relative;display:inline-block;white-space:nowrap;line-height:1;padding-top:.24em}.hat svg{position:absolute;left:0;top:0;width:100%;height:.24em;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+/* la synthèse */
+#synth{position:fixed;inset:0;overflow:auto;background:var(--bg);padding:16px 16px calc(20px + var(--b))}#synth>div{max-width:900px;margin:auto}
+#synth ol{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:18px 22px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#synth canvas{width:100%;display:block;border-radius:14px;border:1px solid #e6d6d8;background:#fff;cursor:pointer}#synth h2{text-wrap:balance}#synth li p{display:flex;gap:10px;margin-top:10px;font-size:16px}
+#synth li b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:15px}
+#synth .ran{margin-top:22px;flex-wrap:wrap}
+@media(max-width:620px){#synth ol{grid-template-columns:minmax(0,1fr);gap:16px}#synth li{display:grid;grid-template-columns:46% minmax(0,1fr);gap:12px;align-items:center}#synth li p{margin:0;line-height:1.35;flex-direction:column;gap:6px}#synth .ran button{flex:1 1 100%}}
+@media(max-width:379px){body{font-size:16px}#titre{font-size:17px}.cmd button{width:52px}#ang,.vit{padding:0 9px}#txt{min-height:4.9em}#choix .opt{font-size:15px}}
+@media(max-height:560px) and (orientation:portrait){.opt.v{display:none}#val{font-size:42px}#txt{padding-block:4px 2px}}
+@media(max-height:460px){.pan{padding-top:8px}#txt{min-height:2.8em;padding-block:2px}#choix{padding-block:8px}#choix h2,.opt{display:none}#val{font-size:34px}}
+</style>
+</head>
+<body>
+<canvas id="cv" role="img" aria-label="Une feuille, une équerre de type Aristo et des crayons"></canvas>
+<div id="lab" aria-hidden="true"></div>
+<header id="tete" hidden><nav id="nav" aria-label="Étapes"></nav></header>
+
+<section id="choix" class="pan">
+  <h2><label for="amp">Choisis l’amplitude</label></h2>
+  <div class="ran val"><button type="button" id="moins" aria-label="Un degré de moins">−</button><output id="val" for="amp">70°</output><button type="button" id="plus" aria-label="Un degré de plus">+</button></div>
+  <input type="range" id="amp" min="0" max="360" step="1" value="70">
+  <div class="ran"><button type="button" id="hasard">Au hasard</button><button type="button" class="go" id="go" disabled>Chargement…</button></div>
+  <label class="ran opt chk"><input type="checkbox" id="arret" checked>S’arrêter après chaque étape</label>
+  <div class="ran opt v"><span>Vitesse de lecture</span><span class="vit" data-long="1"></span></div>
+</section>
+
+<section id="methode" class="pan" aria-labelledby="mt" hidden>
+  <h2 id="mt">Quelle méthode ?</h2>
+  <button class="m" id="m1"></button>
+  <button class="m" id="m2"></button>
+  <button class="r" id="mr">Changer l’amplitude</button>
+</section>
+
+<section id="barre" class="pan" aria-label="Commandes du film" hidden>
+  <div class="ran t"><span id="titre"></span><span class="vit"></span><button id="ang" aria-label="Changer l’amplitude">70°</button></div>
+  <p id="txt" aria-live="polite"></p>
+  <div class="ran cmd">
+    <button id="prec" aria-label="Revoir l’étape"><svg viewBox="0 0 24 24"><path d="M19 5L9 12l10 7zM4.500 5h3v14h-3z"/></svg></button>
+    <button class="go" id="jouer"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ic"/></svg><span id="mot"></span></button>
+    <button id="suiv" aria-label="Étape suivante"><svg viewBox="0 0 24 24"><path d="M5 5l10 7-10 7zM16.500 5h3v14h-3z"/></svg></button>
+  </div>
+</section>
+
+<section id="synth" aria-label="Synthèse" hidden><div>
+  <h2 tabindex="-1" id="syt"></h2>
+  <ol id="liste"></ol>
+  <div class="ran"><button class="go" id="autre">Un autre angle</button><button id="tout">Revoir le film</button><button id="autrem" hidden>Voir l’autre méthode</button></div>
+</div></section>
+
+<section id="panne" class="pan" hidden><p>Ce téléphone ne peut pas afficher cette animation.</p></section>
+<script type="module" src="app.js"></script>
+</body>
+</html>
